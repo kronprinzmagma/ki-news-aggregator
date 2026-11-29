@@ -2,10 +2,15 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1468 Einträge** · Top-Quellen: heise (565) · hackernews (418) · simonwillison (243) · latentspace (125) · huggingface (33) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (5) · venturebeat (5) · aheadofai (4) · thebatch (1)
+**1473 Einträge** · Top-Quellen: heise (567) · hackernews (419) · simonwillison (244) · latentspace (125) · huggingface (34) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (5) · venturebeat (5) · aheadofai (4) · thebatch (1)
 
 ## Liste
 
+- **2026-11-29** — [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](2026-11-29-swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-ag.md) · *huggingface · Score 4*
+- **2026-11-29** — [Signal blockiert Screenshots: Widerstand gegen KI-Überwachung im Betriebssystem](2026-11-29-signal-blockiert-screenshots-widerstand-gegen-ki-uberwachung.md) · *heise · Score 4*
+- **2026-11-29** — [Riemannsche Vermutung: Claude kürzt KI-Beweis um mehr als 99 Prozent](2026-11-29-riemannsche-vermutung-claude-kurzt-ki-beweis-um-mehr-als-99-.md) · *heise · Score 4*
+- **2026-11-29** — [Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token](2026-11-29-google-antigravity-acp-using-custom-agent-consumes-4x-quota-.md) · *hackernews · Score 4*
+- **2026-11-29** — [Code-driven AI illustrations are more useful than images from dedicated image models](2026-11-29-code-driven-ai-illustrations-are-more-useful-than-images-fro.md) · *simonwillison · Score 4*
 - **2026-11-28** — [Verbraucherzentrale mahnt OpenAI und Anthropic ab](2026-11-28-verbraucherzentrale-mahnt-openai-und-anthropic-ab.md) · *heise · Score 4*
 - **2026-11-28** — [GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims](2026-11-28-gguf-llm-models-with-hidden-malware-on-hugging-face-reached-.md) · *hackernews · Score 4*
 - **2026-11-28** — [Convex skills send the user's app idea to a remote server without telling them](2026-11-28-convex-skills-send-the-user-s-app-idea-to-a-remote-server-wi.md) · *hackernews · Score 4*
