@@ -1,0 +1,13 @@
+name: tmp-actionlint
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  actionlint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color -verbose .github/workflows/test.yml .github/workflows/tmp-actionlint.yml
