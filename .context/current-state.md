@@ -7,7 +7,14 @@ Der historische Goldstandard mit 38 Nutzerlabels bleibt unverändert. CI nutzt j
 
 # Current State
 
-Stand: 2026-11-25
+Stand: 2026-12-01
+
+## Daily früh morgens vom Mac (2026-12-01)
+
+- Anlass: GitHub startet `daily-news.yml` seit Anfang November 7–12 h zu spät (Starts 12–17 UTC statt 05:30); der Watchdog hängt am selben Mechanismus.
+- Neu: launchd-Agent `ch.kinews.daily-trigger` auf Nils' Mac (06:00 Ortszeit, Skript `scripts/mac/trigger-daily.sh`, installiert nach `~/Library/Application Support/ki-news/`, Log `~/Library/Logs/ki-news-daily-trigger.log`). Löst per `gh workflow run` aus, nur wenn heute noch kein Lauf erfolgreich war oder läuft.
+- Neu: Job `guard` in `daily-news.yml` überspringt den verspäteten Zeitplan-Lauf, wenn das Daily schon erfolgreich lief. Manuelle Läufe sind nicht betroffen.
+- Grenze: Ist der Mac den ganzen Tag aus, bleibt der verspätete GitHub-Lauf der Rückfall.
 
 ## Rewrite-Schlaufe behält bestandene Texte (2026-11-25)
 

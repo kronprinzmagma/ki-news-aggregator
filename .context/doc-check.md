@@ -20,7 +20,7 @@ Für jede geänderte Datei: Welche der unten stehenden Doku-Punkte sind davon be
 - [ ] Quellenliste vollständig (aktuell **15 aktive Adapter** + NewsAPI inaktiv)
 - [ ] Score-Schwelle korrekt: `>= 4` ins Issue; scored-JSON enthält alle erfolgreich bewerteten Artikel
 - [ ] Weekly-Digest-Abschnitt vorhanden und aktuell (themen-zentriert, 3 Themen, optional Audio)
-- [ ] Schedule korrekt: Daily 05:30 UTC, Weekly 08:00 UTC sonntags, Feedback-Loop 10:00 UTC sonntags
+- [ ] Schedule korrekt: Daily 06:00 Ortszeit vom Mac (`scripts/mac/`), GitHub-Zeitplan 05:30 UTC als Rückfall mit `guard`, Weekly 08:00 UTC sonntags, Feedback-Loop 10:00 UTC sonntags
 - [ ] Tagesübergreifende Dedup korrekt: **7 Tage Lookback** (`CROSS_DAY_DEDUP_LOOKBACK`), Issue des laufenden Tages ausgeschlossen
 - [ ] Review-Schlaufe (**6 Ebenen**, inkl. `comprehension_nontechnical`) + Rewrite-Loop beschrieben
 - [ ] Volltext-Gate (`thin_content_filtered`) erwähnt

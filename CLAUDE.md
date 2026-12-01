@@ -102,7 +102,7 @@ Erfahrene Senior-Produktperson, die sich hands-on Richtung KI-Builder entwickelt
 
 ## Schedule
 
-**Daily:** 05:30 UTC täglich (`daily-news.yml`), Wochenende eingeschlossen.
+**Daily:** ausgelöst um 06:00 Ortszeit von Nils' Mac (launchd-Agent `ch.kinews.daily-trigger`, `scripts/mac/`, Installation mit `scripts/mac/install.sh`; schläft der Mac, läuft es beim Aufwachen), weil GitHub den Zeitplan 7–12 h verspätet startet. Der GitHub-Zeitplan 05:30 UTC (`daily-news.yml`) bleibt als Rückfall; ein Job `guard` überspringt ihn, wenn das Daily des Tages schon erfolgreich lief. Wochenende eingeschlossen.
 **Weekly:** 08:00 UTC sonntags (`weekly-digest.yml`), nach dem Daily.
 **Feedback-Loop:** 10:00 UTC sonntags (`feedback-loop.yml`), nach dem Weekly.
 **Tests:** `test.yml` führt bei jedem Push/PR zuerst ESLint (`npm run lint`, `eslint.config.js`, nur `js/recommended`, blockierend) und dann die Tests mit Abdeckungsbericht aus (`npm run test:coverage`, `node --test --experimental-test-coverage`; CI auf Node 26). Lokal: `npm test`. `semgrep.yml` prüft bei Push/PR, vorerst nur als Warnung; `injection.yml` (Prompt-Injection-Eval mit promptfoo) läuft nur manuell.

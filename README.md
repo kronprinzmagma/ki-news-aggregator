@@ -23,7 +23,7 @@ You're a senior PM or PO who's moved past just speccing things out for engineers
 
 Most AI newsletters assume you either work at a lab or want to fine-tune a model. The ones aimed at business audiences are all market trends and funding rounds. Neither is useful when what you actually want to know is: what just became possible, and is there something worth trying with it this weekend?
 
-Scheduled daily at 05:30 UTC (GitHub may start later), the pipeline fetches 15 sources, scores them for relevance, and selects at most five useful articles; fewer is fine. Three blocks per article: what actually changed (no restating the headline), what it signals about where AI is heading, and a practical tip for using AI or making a decision. Each write-up normally has 150–220 words and explains the context without requiring you to open the source.
+Triggered daily at 06:00 local time from a launchd job on the maintainer's Mac (`scripts/mac/`), with the GitHub schedule at 05:30 UTC as a fallback (GitHub often starts it hours late; a `guard` job skips it once the day's run has succeeded), the pipeline fetches 15 sources, scores them for relevance, and selects at most five useful articles; fewer is fine. Three blocks per article: what actually changed (no restating the headline), what it signals about where AI is heading, and a practical tip for using AI or making a decision. Each write-up normally has 150–220 words and explains the context without requiring you to open the source.
 
 **See a real output:** [samples/example-daily.md](samples/example-daily.md): the reviewed Daily from 7 October 2026, as published on GitHub.
 
@@ -224,7 +224,7 @@ The whole pipeline is repo-agnostic. `REPO_OWNER`/`REPO_NAME` derive from the st
    - `OPENAI_API_KEY` *(optional)*: enables the audio podcast version. Leave it unset and everything else works unchanged.
 3. **Enable GitHub Pages**: *Settings → Pages → Source: GitHub Actions*. The static archive site builds automatically after each daily run.
 4. **Enable workflow runs**: *Actions* tab → enable workflows for the fork.
-5. **Trigger the first run manually**: *Actions → Daily KI-News → Run workflow*. Subsequent runs happen automatically at 05:30 UTC daily.
+5. **Trigger the first run manually**: *Actions → Daily KI-News → Run workflow*. Subsequent runs happen automatically at 05:30 UTC daily (often hours late). For an early-morning run, install the macOS trigger with `scripts/mac/install.sh`.
 
 **Customise the editorial direction:**
 - `lib/scoring.js` `SCORE_SYSTEM`: what you find relevant (default: senior PM/PO moving towards AI builder)
