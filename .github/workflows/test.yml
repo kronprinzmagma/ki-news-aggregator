@@ -31,3 +31,76 @@ jobs:
 
       - name: Run tests with coverage
         run: npm run test:coverage
+
+  # Merged Dependabot-PRs mit Patch/Minor selbst, sobald `test` grün ist (Entscheid
+  # Nils 2026-11-27: Dependabot Patch/Minor mergt der GitHub-Job). Ein eigener Job,
+  # weil `main` keinen Branch-Schutz hat: `gh pr merge --auto` würde nicht auf die
+  # CI warten, darum wartet der Job per `needs`. Alles andere (Major, auch transitiv;
+  # rote Tests; keine Lock-Änderung wie bei github-actions-Updates) bekommt das Label
+  # `manuell-pruefen` und einen Kommentar. Er läuft auch bei roten Tests, damit dann
+  # ebenfalls ein Label entsteht. Semgrep läuft separat und ist kein Gate.
+  # Ein Merge mit dem GITHUB_TOKEN löst keine push-Workflows aus.
+  dependabot-merge:
+    name: Dependabot-Merge (patch/minor)
+    needs: [test]
+    if: >-
+      !cancelled()
+      && github.event_name == 'pull_request'
+      && github.actor == 'dependabot[bot]'
+      && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      TESTS_OK: ${{ needs.test.result == 'success' }}
+    steps:
+      # Merge-Commit plus Eltern: HEAD^1 ist der Stand von main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Update-Typ aus dem Lockfile bestimmen
+        id: lock
+        run: |
+          python3 .github/scripts/npm_lock_update_type.py package-lock.json \
+            2> "$RUNNER_TEMP/aenderungen.txt" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/aenderungen.txt"
+
+      # --match-head-commit: gemergt wird nur der getestete Stand.
+      - name: Mergen
+        if: env.TESTS_OK == 'true' && steps.lock.outputs.update-type == 'minor-patch'
+        run: gh pr merge --squash --delete-branch --match-head-commit "$HEAD_SHA" "$PR_URL"
+
+      - name: Halt sichtbar machen
+        if: env.TESTS_OK != 'true' || steps.lock.outputs.update-type != 'minor-patch'
+        env:
+          TYP: ${{ steps.lock.outputs.update-type }}
+        run: |
+          gh label create manuell-pruefen --color d93f0b \
+            --description "Dependabot-PR, den die Merge-Automatik nicht merged" 2>/dev/null || true
+          gh pr edit "$PR_URL" --add-label manuell-pruefen
+          {
+            if [ "$TESTS_OK" != "true" ]; then
+              echo "Nicht automatisch gemergt: Die Tests sind nicht grün. Bitte die fehlgeschlagenen Checks ansehen."
+              echo "Update-Typ im Lockfile: \`$TYP\`."
+            elif [ "$TYP" = "major" ]; then
+              echo "Nicht automatisch gemergt, Update-Typ im Lockfile: \`$TYP\`."
+              echo "Mindestens ein Major-Sprung, auch transitive zählen. Bitte von Hand prüfen und mergen oder schliessen."
+            else
+              echo "Nicht automatisch gemergt, Update-Typ im Lockfile: \`$TYP\`."
+              echo "Kein Paket im Lockfile geändert (zum Beispiel ein github-actions-Update). Bitte von Hand prüfen."
+            fi
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/aenderungen.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/kommentar.md"
+          gh pr comment "$PR_URL" --edit-last --body-file "$RUNNER_TEMP/kommentar.md" 2>/dev/null \
+            || gh pr comment "$PR_URL" --body-file "$RUNNER_TEMP/kommentar.md"
