@@ -7,7 +7,14 @@ Der historische Goldstandard mit 38 Nutzerlabels bleibt unverändert. CI nutzt j
 
 # Current State
 
-Stand: 2026-11-25
+Stand: 2026-12-01
+
+## Daily-Qualitätsprüfung 25.–30.11. und Korrekturen (2026-12-01)
+
+- Befund: alle sechs Läufe grün (0.29–0.42 USD/Tag), Texte gut. Menge schwankt (5, 2, 3, 5, 5, 1). Drei am 26.11. von der Review abgelehnte Artikel (Riemann, Multi-Agenten-Training) erschienen am 29.11. doch.
+- Neu: Tabelle `quality_rejections` in `lib/store.js`; `deliver.js` legt in den letzten `CROSS_DAY_DEDUP_LOOKBACK` Tagen abgelehnte URLs nicht erneut vor (`deliver.previously_rejected`, laufender Tag ausgenommen).
+- Neu: `toSwissSpelling` (ss statt ß) für Aufbereitung, Überblick und Titel; Prüfkasten in Einzahl bei einem Artikel; Schreib- und Review-Prompt sagen, dass der Quelltext technisch auf 8000 Zeichen gekürzt ist und nicht erwähnt wird; `inspectWriteup` erkennt Formulierungen wie «Der Text bricht … ab» und löst eine Überarbeitung aus.
+- Tests: `test/daily-quality-fixes.test.js`; `npm test`: 131 Tests. Kein Lauf mit echten API-Aufrufen; erster Beleg ist das nächste Daily.
 
 ## Rewrite-Schlaufe behält bestandene Texte (2026-11-25)
 
