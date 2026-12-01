@@ -21,6 +21,10 @@ import { fetchArticles as fetchBenEvans } from './adapters/benevans.js';
 import { fetchArticles as fetchA16z } from './adapters/a16z.js';
 import { fetchArticles as fetchHeise } from './adapters/heise.js';
 import { fetchArticles as fetchGolem } from './adapters/golem.js';
+import { fetchArticles as fetchClaudeBlog } from './adapters/claudeblog.js';
+import { fetchArticles as fetchOpenAI } from './adapters/openai.js';
+import { fetchArticles as fetchGoogleWorkspace } from './adapters/googleworkspace.js';
+import { fetchArticles as fetchTheDecoder } from './adapters/thedecoder.js';
 
 // Volltext-Abrufe laufen pro Host begrenzt und mit einem Wiederholungsversuch;
 // 30 s reichten dafür nicht in jedem Fall.
@@ -50,6 +54,10 @@ const ADAPTERS = [
   { name: 'a16z', fn: fetchA16z },
   { name: 'heise', fn: fetchHeise },
   { name: 'golem', fn: fetchGolem },
+  { name: 'claudeblog', fn: fetchClaudeBlog },
+  { name: 'openai', fn: fetchOpenAI },
+  { name: 'googleworkspace', fn: fetchGoogleWorkspace },
+  { name: 'thedecoder', fn: fetchTheDecoder },
 ];
 
 async function runAdapters(runDate) {

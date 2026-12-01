@@ -5,6 +5,9 @@ import { parseSitemapNews, parseNewsPage } from '../adapters/anthropic.js';
 import { parseBatchFeed } from '../adapters/thebatch.js';
 import { cleanTeaser } from '../adapters/golem.js';
 import { describeNetworkError } from '../lib/http.js';
+import { parseWorkspaceFeed } from '../adapters/googleworkspace.js';
+import { cleanOpenAiText } from '../adapters/openai.js';
+import { cleanDecoderText } from '../adapters/thedecoder.js';
 
 test('parseRss: Standard-Item mit CDATA', () => {
   const xml = `<rss><channel>
@@ -211,4 +214,36 @@ test('extractArticleText entfernt Scripts auch bei Schlusstag mit Leerzeichen od
   assert.ok(text.includes('Zweiter Teil'));
   assert.ok(!text.includes('Versteckte Anweisung'));
   assert.ok(!text.includes('Zweite versteckte'));
+});
+
+const bloggerEntry = (title, slug, body = 'Text.') => `<entry><published>2026-11-24T09:02:59.959-08:00</published><title type='text'>${title}</title><content type='html'>&lt;p&gt;${body}&lt;/p&gt;</content><link rel='replies' type='text/html' href='http://example.com/${slug}#comment-form'/><link rel='self' type='application/atom+xml' href='http://www.blogger.com/feeds/1'/><link rel='alternate' type='text/html' href='http://example.com/${slug}'/></entry>`;
+
+test('parseAtom: einfache Anführungszeichen (Blogger), rel=alternate gewinnt', () => {
+  const [article] = parseAtom(`<feed>${bloggerEntry('Post', 'a')}</feed>`, 'q');
+  assert.equal(article.url, 'http://example.com/a');
+  assert.equal(article.rohtext, 'Text.');
+});
+
+test('parseWorkspaceFeed: Titel-Filter, HTTPS-Links, Volltext über 2000 Zeichen', () => {
+  const xml = `<feed>${bloggerEntry('MCP servers and admin policies', 'mcp', 'x'.repeat(5000))}${bloggerEntry('Share skills in the Gemini app', 'gemini')}${bloggerEntry('Google Workspace Weekly Recap', 'recap', 'Gemini and AI agents')}${bloggerEntry('Maintain table captions in Docs', 'docs')}</feed>`;
+  const articles = parseWorkspaceFeed(xml);
+  assert.deepEqual(articles.map(a => a.url), ['https://example.com/mcp', 'https://example.com/gemini']);
+  assert.equal(articles[0].quelle, 'googleworkspace');
+  assert.equal(articles[0].rohtext.length, 5000);
+});
+
+test('parseWorkspaceFeed: Antwort ohne Einträge ist ein Fehler', () => {
+  assert.throws(() => parseWorkspaceFeed('<html></html>'), /Atom-Feed/);
+});
+
+test('cleanOpenAiText: fremde Titel nach «Keep reading» fallen weg', () => {
+  const body = 'a'.repeat(600);
+  assert.equal(cleanOpenAiText(`${body} Keep reading Anderer Beitrag`), body);
+  assert.equal(cleanOpenAiText('Kurz. Keep reading this guide.'), 'Kurz. Keep reading this guide.');
+});
+
+test('cleanDecoderText: Bildnachweis, Abo-Werbung und «Im Kontext» fallen weg', () => {
+  const raw = 'Nano Banana Pro prompted by THE DECODER Nvidia stellt etwas vor. KI-News ohne Hype – von Menschen kuratiert Alle Vorteile Im Kontext Alte Meldung';
+  assert.equal(cleanDecoderText(raw), 'Nvidia stellt etwas vor.');
+  assert.equal(cleanDecoderText('Nur ein Teaser.'), 'Nur ein Teaser.');
 });
