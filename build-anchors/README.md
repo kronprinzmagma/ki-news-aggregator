@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1474 Einträge** · Top-Quellen: heise (567) · hackernews (419) · simonwillison (244) · latentspace (125) · huggingface (35) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (5) · venturebeat (5) · aheadofai (4) · thebatch (1)
+**1478 Einträge** · Top-Quellen: heise (568) · hackernews (420) · simonwillison (244) · latentspace (125) · huggingface (37) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (5) · venturebeat (5) · aheadofai (4) · thebatch (1)
 
 ## Liste
 
+- **2026-12-02** — [State of Open Source on Hugging Face: Fall 2026](2026-12-02-state-of-open-source-on-hugging-face-fall-2026.md) · *huggingface · Score 4*
+- **2026-12-02** — [KI-Update kompakt: Verbraucherschutz, Humanity's First Exam, Siri AI, Gaming](2026-12-02-ki-update-kompakt-verbraucherschutz-humanity-s-first-exam-si.md) · *heise · Score 4*
+- **2026-12-02** — [Harness Engineering Through Configuration: What VAKRA Taught CUGA](2026-12-02-harness-engineering-through-configuration-what-vakra-taught-.md) · *huggingface · Score 4*
+- **2026-12-02** — [Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses](2026-12-02-claude-5-minute-prompt-cache-vs-gpt-30-minute-cache-the-cost.md) · *hackernews · Score 4*
 - **2026-11-30** — [AutoFA: Towards Targeted AI Improvement](2026-11-30-autofa-towards-targeted-ai-improvement.md) · *huggingface · Score 4*
 - **2026-11-29** — [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](2026-11-29-swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-ag.md) · *huggingface · Score 4*
 - **2026-11-29** — [Signal blockiert Screenshots: Widerstand gegen KI-Überwachung im Betriebssystem](2026-11-29-signal-blockiert-screenshots-widerstand-gegen-ki-uberwachung.md) · *heise · Score 4*

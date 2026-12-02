@@ -1,48 +1,8 @@
 {
-  "generated_at": "2026-11-30T17:25:16.880Z",
+  "generated_at": "2026-12-02T04:19:08.087Z",
   "lookback_days": 60,
-  "issues": 54,
+  "issues": 53,
   "usage_daily": [
-    {
-      "run_date": "2026-10-01",
-      "stage": "deliver",
-      "calls": 21,
-      "input_tokens": 65512,
-      "output_tokens": 14772,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.4181
-    },
-    {
-      "run_date": "2026-10-01",
-      "stage": "score",
-      "calls": 64,
-      "input_tokens": 232335,
-      "output_tokens": 10383,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.2843
-    },
-    {
-      "run_date": "2026-10-02",
-      "stage": "deliver",
-      "calls": 21,
-      "input_tokens": 53608,
-      "output_tokens": 13553,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.3641
-    },
-    {
-      "run_date": "2026-10-02",
-      "stage": "score",
-      "calls": 21,
-      "input_tokens": 73804,
-      "output_tokens": 3422,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.0455
-    },
     {
       "run_date": "2026-10-03",
       "stage": "deliver",
@@ -1142,33 +1102,53 @@
       "cache_read": 172185,
       "cache_creation": 2649,
       "usd": 0.0086
+    },
+    {
+      "run_date": "2026-12-02",
+      "stage": "deliver",
+      "calls": 14,
+      "input_tokens": 103954,
+      "output_tokens": 20874,
+      "cache_read": 5076,
+      "cache_creation": 5156,
+      "usd": 0.4306
+    },
+    {
+      "run_date": "2026-12-02",
+      "stage": "score",
+      "calls": 164,
+      "input_tokens": 188721,
+      "output_tokens": 35520,
+      "cache_read": 429138,
+      "cache_creation": 5298,
+      "usd": 0.0208
     }
   ],
   "issue_sources": [
     {
       "quelle": "heise",
-      "articles": 93,
+      "articles": 79,
       "avg_score": 4.1
     },
     {
       "quelle": "hackernews",
-      "articles": 44,
-      "avg_score": 4.16
+      "articles": 38,
+      "avg_score": 4.13
     },
     {
       "quelle": "simonwillison",
-      "articles": 24,
-      "avg_score": 4.04
+      "articles": 22,
+      "avg_score": 4.05
     },
     {
       "quelle": "latentspace",
-      "articles": 14,
-      "avg_score": 4.07
+      "articles": 9,
+      "avg_score": 4
     },
     {
-      "quelle": "anthropic",
+      "quelle": "huggingface",
       "articles": 5,
-      "avg_score": 4.2
+      "avg_score": 4
     },
     {
       "quelle": "theverge",
@@ -1176,14 +1156,9 @@
       "avg_score": 4.25
     },
     {
-      "quelle": "huggingface",
+      "quelle": "anthropic",
       "articles": 4,
       "avg_score": 4.25
-    },
-    {
-      "quelle": "lastweekinai",
-      "articles": 2,
-      "avg_score": 4
     },
     {
       "quelle": "golem",
@@ -1194,28 +1169,33 @@
       "quelle": "thebatch",
       "articles": 1,
       "avg_score": 5
+    },
+    {
+      "quelle": "lastweekinai",
+      "articles": 1,
+      "avg_score": 4
     }
   ],
   "adapter_health": [
     {
       "adapter": "huggingface",
       "runs": 14,
-      "total_fetched": 11906,
+      "total_fetched": 11920,
       "total_truncated": 1,
       "error_runs": 1
     },
     {
       "adapter": "thebatch",
       "runs": 14,
-      "total_fetched": 1605,
+      "total_fetched": 1215,
       "total_truncated": 0,
-      "error_runs": 7
+      "error_runs": 8
     },
     {
       "adapter": "heise",
       "runs": 14,
-      "total_fetched": 429,
-      "total_truncated": 33,
+      "total_fetched": 425,
+      "total_truncated": 0,
       "error_runs": 2
     },
     {
@@ -1264,7 +1244,7 @@
       "adapter": "hackernews",
       "runs": 14,
       "total_fetched": 240,
-      "total_truncated": 39,
+      "total_truncated": 34,
       "error_runs": 2
     },
     {
@@ -1276,29 +1256,29 @@
     },
     {
       "adapter": "theverge",
-      "runs": 10,
-      "total_fetched": 100,
+      "runs": 11,
+      "total_fetched": 110,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "golem",
       "runs": 14,
-      "total_fetched": 89,
-      "total_truncated": 63,
+      "total_fetched": 91,
+      "total_truncated": 72,
       "error_runs": 1
     },
     {
       "adapter": "a16z",
       "runs": 14,
-      "total_fetched": 82,
+      "total_fetched": 80,
       "total_truncated": 1,
       "error_runs": 0
     },
     {
       "adapter": "anthropic",
       "runs": 14,
-      "total_fetched": 62,
+      "total_fetched": 63,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1311,10 +1291,10 @@
     },
     {
       "adapter": "venturebeat",
-      "runs": 4,
+      "runs": 3,
       "total_fetched": 0,
       "total_truncated": 0,
-      "error_runs": 4
+      "error_runs": 3
     }
   ]
 }
