@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1478 Einträge** · Top-Quellen: heise (568) · hackernews (420) · simonwillison (244) · latentspace (125) · huggingface (37) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (5) · venturebeat (5) · aheadofai (4) · thebatch (1)
+**1482 Einträge** · Top-Quellen: heise (571) · hackernews (420) · simonwillison (244) · latentspace (125) · huggingface (37) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (6) · venturebeat (5) · aheadofai (4) · thebatch (1)
 
 ## Liste
 
+- **2026-12-03** — [OpenAI just dropped the cost of Dots by $80 a month](2026-12-03-openai-just-dropped-the-cost-of-dots-by-80-a-month.md) · *theverge · Score 4*
+- **2026-12-03** — [Google verkürzt Reaktionszeit der KI-Sprachausgabe deutlich mit Gemini 4 Live](2026-12-03-google-verkurzt-reaktionszeit-der-ki-sprachausgabe-deutlich-.md) · *heise · Score 4*
+- **2026-12-03** — [Gemini-App steuert Mac, Claude kommt auf die Apple Watch](2026-12-03-gemini-app-steuert-mac-claude-kommt-auf-die-apple-watch.md) · *heise · Score 4*
+- **2026-12-03** — [ChatGPT: Persönliche KI-Agenten starten in Deutschland](2026-12-03-chatgpt-personliche-ki-agenten-starten-in-deutschland.md) · *heise · Score 5*
 - **2026-12-02** — [State of Open Source on Hugging Face: Fall 2026](2026-12-02-state-of-open-source-on-hugging-face-fall-2026.md) · *huggingface · Score 4*
 - **2026-12-02** — [KI-Update kompakt: Verbraucherschutz, Humanity's First Exam, Siri AI, Gaming](2026-12-02-ki-update-kompakt-verbraucherschutz-humanity-s-first-exam-si.md) · *heise · Score 4*
 - **2026-12-02** — [Harness Engineering Through Configuration: What VAKRA Taught CUGA](2026-12-02-harness-engineering-through-configuration-what-vakra-taught-.md) · *huggingface · Score 4*
