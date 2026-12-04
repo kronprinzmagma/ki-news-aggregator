@@ -2,10 +2,23 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1474 Einträge** · Top-Quellen: heise (567) · hackernews (419) · simonwillison (244) · latentspace (125) · huggingface (35) · anthropic (26) · golem (20) · interconnects (16) · lastweekinai (7) · theverge (5) · venturebeat (5) · aheadofai (4) · thebatch (1)
+**1487 Einträge** · Top-Quellen: heise (572) · hackernews (421) · simonwillison (244) · latentspace (125) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (8) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (1)
 
 ## Liste
 
+- **2026-12-04** — [Welcome Qwen 4: Cutting-edge intelligence on-device](2026-12-04-welcome-qwen-4-cutting-edge-intelligence-on-device.md) · *huggingface · Score 5*
+- **2026-12-04** — [The head of Zocdoc is preparing for a world without websites](2026-12-04-the-head-of-zocdoc-is-preparing-for-a-world-without-websites.md) · *theverge · Score 4*
+- **2026-12-04** — [Personal Finance in Claude](2026-12-04-personal-finance-in-claude.md) · *hackernews · Score 4*
+- **2026-12-04** — [My AI shopping agent failed me on Black Friday](2026-12-04-my-ai-shopping-agent-failed-me-on-black-friday.md) · *theverge · Score 4*
+- **2026-12-04** — [AWS erweitert Tools für agentische Entwicklung: Kiro Crew, Project C2, Amplify](2026-12-04-aws-erweitert-tools-fur-agentische-entwicklung-kiro-crew-pro.md) · *heise · Score 4*
+- **2026-12-03** — [OpenAI just dropped the cost of Dots by $80 a month](2026-12-03-openai-just-dropped-the-cost-of-dots-by-80-a-month.md) · *theverge · Score 4*
+- **2026-12-03** — [Google verkürzt Reaktionszeit der KI-Sprachausgabe deutlich mit Gemini 4 Live](2026-12-03-google-verkurzt-reaktionszeit-der-ki-sprachausgabe-deutlich-.md) · *heise · Score 4*
+- **2026-12-03** — [Gemini-App steuert Mac, Claude kommt auf die Apple Watch](2026-12-03-gemini-app-steuert-mac-claude-kommt-auf-die-apple-watch.md) · *heise · Score 4*
+- **2026-12-03** — [ChatGPT: Persönliche KI-Agenten starten in Deutschland](2026-12-03-chatgpt-personliche-ki-agenten-starten-in-deutschland.md) · *heise · Score 5*
+- **2026-12-02** — [State of Open Source on Hugging Face: Fall 2026](2026-12-02-state-of-open-source-on-hugging-face-fall-2026.md) · *huggingface · Score 4*
+- **2026-12-02** — [KI-Update kompakt: Verbraucherschutz, Humanity's First Exam, Siri AI, Gaming](2026-12-02-ki-update-kompakt-verbraucherschutz-humanity-s-first-exam-si.md) · *heise · Score 4*
+- **2026-12-02** — [Harness Engineering Through Configuration: What VAKRA Taught CUGA](2026-12-02-harness-engineering-through-configuration-what-vakra-taught-.md) · *huggingface · Score 4*
+- **2026-12-02** — [Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses](2026-12-02-claude-5-minute-prompt-cache-vs-gpt-30-minute-cache-the-cost.md) · *hackernews · Score 4*
 - **2026-11-30** — [AutoFA: Towards Targeted AI Improvement](2026-11-30-autofa-towards-targeted-ai-improvement.md) · *huggingface · Score 4*
 - **2026-11-29** — [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](2026-11-29-swarms-flocks-gangs-how-to-build-train-and-evaluate-multi-ag.md) · *huggingface · Score 4*
 - **2026-11-29** — [Signal blockiert Screenshots: Widerstand gegen KI-Überwachung im Betriebssystem](2026-11-29-signal-blockiert-screenshots-widerstand-gegen-ki-uberwachung.md) · *heise · Score 4*

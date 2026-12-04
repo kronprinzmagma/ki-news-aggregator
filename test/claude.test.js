@@ -117,3 +117,9 @@ test('batch ueber dem Zeitlimit wirft BatchStuckError, damit score.js auf Einzel
   );
   assert.ok(calls.some(c=>c.startsWith('POST')&&c.endsWith('/cancel')),'Batch wird abgebrochen');
 });
+
+test('structured API helper validiert gegen validationSchema statt gegen das Tool-Schema',async t=>{
+  process.env.ANTHROPIC_API_KEY='test-only';mockResponse(t,{value:'vier'});
+  const loose={type:'object',properties:{value:{type:'string'}},required:['value']};
+  assert.deepEqual(await claudeStructured({...options,validationSchema:loose}),{value:'vier'});
+});
