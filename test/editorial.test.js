@@ -151,3 +151,31 @@ test('cleanWriteup entfernt gefaelschte Meta-Marker, rohes HTML und Checkbox-Zei
   assert.match(out, /klick/);
   assert.equal(parseArticleSections(out).length, 0, 'Weekly/Dedup finden keinen eingeschleusten Artikel');
 });
+
+test('applySelection kürzt einen zu langen Titel an der Wortgrenze, der Artikel bleibt drin', t => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const lang = 'Ein sehr langer Titel über eine neue Fähigkeit eines grossen Anbieters, der die Grenze von fünfundachtzig Zeichen deutlich überschreitet';
+  assert.ok(lang.length > 100);
+  const picked = applySelection(candidates, { articles: [{ url: candidates[0].url, headline: lang, reason: 'x' }] });
+  assert.equal(picked.length, 1);
+  assert.ok(picked[0].display_title.length <= 85);
+  assert.ok(picked[0].display_title.endsWith('…'));
+  assert.ok(lang.startsWith(picked[0].display_title.slice(0, -1)));
+  assert.ok(!/ …$/.test(picked[0].display_title));
+  assert.ok(warn.mock.calls.some(c => /\[selection\] Titel gekürzt/.test(c.arguments[0])));
+});
+
+test('applySelection lässt Titel bis 85 Zeichen unverändert', () => {
+  const genau = 'x'.repeat(85);
+  assert.equal(applySelection(candidates, { articles: [{ url: candidates[0].url, headline: genau, reason: 'x' }] })[0].display_title, genau);
+});
+
+test('Validierungs-Schema der Auswahl akzeptiert langen Titel, das Tool-Schema des Modells bleibt bei maxLength 85', async () => {
+  const { z } = await import('zod');
+  const { SELECTION_SCHEMA, SELECTION_VALIDATION_SCHEMA } = await import('../lib/editorial.js');
+  const input = { articles: [{ id: 'K1', url: 'https://example.com/0', headline: 'a'.repeat(120), reason: 'x' }] };
+  assert.equal(z.fromJSONSchema(SELECTION_SCHEMA).safeParse(input).success, false);
+  assert.equal(z.fromJSONSchema(SELECTION_VALIDATION_SCHEMA).safeParse(input).success, true);
+  assert.equal(SELECTION_SCHEMA.properties.articles.items.properties.headline.maxLength, 85);
+  assert.equal(z.fromJSONSchema(SELECTION_VALIDATION_SCHEMA).safeParse({ articles: [{ id: 'K1', url: 'u', headline: '', reason: 'x' }] }).success, false);
+});
