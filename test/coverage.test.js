@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   isoWeek, defaultWeek, weekFor, htmlToText, parseFeedPosts, selectReferencePosts, REFERENCE_FEEDS,
-  extractReferenceNews, loadWeekFromDir, urlKey, classify, matchCoverage, summarize, renderReport, historyEntry,
+  extractReferenceNews, splitByRelevance, loadWeekFromDir, urlKey, classify, matchCoverage, summarize, renderReport, historyEntry,
 } from '../lib/coverage.js';
 
 const week = weekFor('2026-11-24', '2026-11-30');
@@ -75,7 +75,8 @@ test('matchCoverage: URL, Titel, Claude und Quellenlücke; erfundene Artikelnumm
     { id: 4, titel: 'Neues Open-Weights-Modell von Amazon', kurz: 'Ergo, Vergleich mit Anthropic', wichtigkeit: 'hoch', urls: [] },
   ];
   let calls = 0;
-  const structured = async ({ messages }) => {
+  const structured = async ({ messages, logTag }) => {
+    if (logTag === 'coverage-published') return { zuordnungen: [] };
     calls++;
     assert.ok(!messages[0].content.includes('Kochen'), 'Vorauswahl lässt Artikel ohne Überschneidung weg');
     return { zuordnungen: [{ meldung: 3, artikel: [1, 99] }, { meldung: 4, artikel: [99] }] };
@@ -131,4 +132,49 @@ test('loadWeekFromDir führt Artikel, Scores und veröffentlichte Artikel zusamm
   const eins = rows.find(r => r.titel === 'Eins');
   assert.deepEqual([eins.score, eins.begruendung, eins.veroeffentlicht], [4, 'gut', true]);
   assert.equal(rows.find(r => r.titel === 'Zwei').score, null);
+});
+
+test('matchCoverage: gleiche Geschichte unter anderer URL im Daily zählt als veröffentlicht (Stufe 2)', async () => {
+  const pool = [
+    { url: 'https://latent.space/p/gemini-4-neon', titel: '[AINews] Gemini 4 Neon', quelle: 'latentspace', score: 4, begruendung: '', veroeffentlicht: false },
+    { url: 'https://charonhub.deeplearning.ai/gemini-4', titel: 'Google Gemini 4: Planer-Modell und günstiges Ausführungsmodell im Agenten', quelle: 'thebatch', score: 4, begruendung: '', veroeffentlicht: true },
+    { url: 'https://heise.de/siren-sammel', titel: 'KI-Sammelmeldung der Woche', quelle: 'heise', score: 3, begruendung: '', veroeffentlicht: false },
+    { url: 'https://example.com/siren', titel: 'Anthropic testet mit Siren, wann KI-Agenten ihre Befugnisse überschreiten', quelle: 'heise', score: 5, begruendung: '', veroeffentlicht: true },
+  ];
+  const refs = [
+    { id: 1, titel: 'Gemini 4 Neon', kurz: 'Google Modell', wichtigkeit: 'hoch', relevanz: 5, urls: ['https://latent.space/p/gemini-4-neon'] },
+    { id: 2, titel: 'Anthropic Siren', kurz: 'Test', wichtigkeit: 'hoch', relevanz: 5, urls: ['https://heise.de/siren-sammel'] },
+  ];
+  const seen = [];
+  const structured = async ({ messages, logTag }) => {
+    seen.push(logTag);
+    assert.equal(logTag, 'coverage-published');
+    const prompt = messages[0].content;
+    assert.match(prompt, /Gemini 4: Planer-Modell/);
+    assert.match(prompt, /Siren, wann KI-Agenten/); // alle veröffentlichten Artikel werden mitgegeben
+    assert.ok(!prompt.includes('Sammelmeldung der Woche'), 'unveröffentlichte Artikel gehören nicht in Stufe 2');
+    return { zuordnungen: [{ meldung: 1, artikel: [1] }, { meldung: 2, artikel: [2] }] };
+  };
+  const rows = await matchCoverage(refs, pool, { structured });
+  assert.deepEqual(seen, ['coverage-published']);
+  assert.deepEqual(rows.map(r => r.status), ['veroeffentlicht', 'veroeffentlicht']);
+  assert.equal(summarize(rows).recall, 100);
+});
+
+test('splitByRelevance und summarize zählen nur Meldungen ab Relevanz 4', () => {
+  const refs = [{ relevanz: 5 }, { relevanz: 4 }, { relevanz: 3 }, { relevanz: 1 }];
+  const { relevant, ausserhalb } = splitByRelevance(refs);
+  assert.equal(relevant.length, 2);
+  assert.equal(ausserhalb.length, 2);
+  const rows = [{ ref: { wichtigkeit: 'hoch' }, status: 'veroeffentlicht' }, { ref: { wichtigkeit: 'mittel' }, status: 'scoring' }];
+  const s = summarize(rows, ausserhalb);
+  assert.deepEqual([s.all.total, s.ausserhalb, s.recall, s.recall_hoch], [2, 2, 50, 100]);
+});
+
+test('renderReport zeigt nicht relevante Meldungen eingeklappt mit Begründung', () => {
+  const ausserhalb = [{ titel: 'Cognition bei 78 Mrd.', urls: ['https://a.example'], relevanz: 2, relevanz_grund: 'Finanzierung ohne Produktfolge' }];
+  const md = renderReport({ week, rows: [], summary: summarize([], ausserhalb), posts: [], ausserhalb });
+  assert.match(md, /Für das Profil nicht relevant – 1/);
+  assert.match(md, /Finanzierung ohne Produktfolge/);
+  assert.doesNotMatch(md, /Unter dem Ziel/); // keine relevanten Meldungen: kein Fehlalarm
 });

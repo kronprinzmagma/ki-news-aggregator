@@ -27,7 +27,7 @@ import { articlesForCoverage, closeStore } from '../lib/store.js';
 import { httpGet } from '../adapters/_base.js';
 import {
   REFERENCE_FEEDS, COVERAGE_WINDOWS, defaultWeek, weekFor, parseFeedPosts, selectReferencePosts,
-  extractReferenceNews, loadWeekFromDir, matchCoverage, summarize, renderReport, historyEntry,
+  extractReferenceNews, splitByRelevance, loadWeekFromDir, matchCoverage, summarize, renderReport, historyEntry,
 } from '../lib/coverage.js';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -115,10 +115,13 @@ async function main() {
   console.log(`[coverage] ${candidates.length} Artikel der Pipeline im Zeitraum`);
   if (candidates.length === 0) throw new Error('Keine Pipeline-Artikel im Zeitraum – Datenquelle prüfen (DB-Cache oder --dir).');
 
-  const rows = await matchCoverage(refs, candidates);
-  const summary = summarize(rows);
+  // Nur Meldungen, die nach dem Leserprofil zählen, werden abgeglichen und gezählt.
+  const { relevant, ausserhalb } = splitByRelevance(refs);
+  console.log(`[coverage] ${relevant.length} relevant fürs Profil, ${ausserhalb.length} nicht`);
+  const rows = await matchCoverage(relevant, candidates);
+  const summary = summarize(rows, ausserhalb);
   const usd = getUsageSummary().totals.usd;
-  const report = renderReport({ week, rows, summary, posts, usd });
+  const report = renderReport({ week, rows, summary, posts, ausserhalb, usd });
   console.log(`[coverage] Recall ${summary.recall} % (hoch: ${summary.recall_hoch} %), gelesen ${summary.gelesen} %, Kosten ${usd.toFixed(3)} USD`);
 
   if (args.out) await fs.writeFile(args.out, report + '\n', 'utf-8');
