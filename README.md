@@ -23,7 +23,7 @@ You're a senior PM or PO who's moved past just speccing things out for engineers
 
 Most AI newsletters assume you either work at a lab or want to fine-tune a model. The ones aimed at business audiences are all market trends and funding rounds. Neither is useful when what you actually want to know is: what just became possible, and is there something worth trying with it this weekend?
 
-Scheduled daily at 05:30 UTC (GitHub may start later), the pipeline fetches 15 sources, scores them for relevance, and selects at most five useful articles; fewer is fine. Three blocks per article: what actually changed (no restating the headline), what it signals about where AI is heading, and a practical tip for using AI or making a decision. Each write-up normally has 150–220 words and explains the context without requiring you to open the source.
+Scheduled daily at 05:30 UTC (GitHub may start later), the pipeline fetches 19 sources, scores them for relevance, and selects at most five useful articles; fewer is fine. Three blocks per article: what actually changed (no restating the headline), what it signals about where AI is heading, and a practical tip for using AI or making a decision. Each write-up normally has 150–220 words and explains the context without requiring you to open the source.
 
 **See a real output:** [samples/example-daily.md](samples/example-daily.md): the reviewed Daily from 7 October 2026, as published on GitHub.
 
@@ -51,7 +51,7 @@ Things that get filtered out before any of this: funding announcements, "AI is t
 
 Three stages run sequentially:
 
-**1. Ingest:** 15 adapters fetch RSS/Atom feeds and normalise each article into a shared schema (`titel`, `url`, `datum`, `quelle`, `rohtext`). Adapters for a16z, Heise Online and Golem apply keyword filters before passing articles downstream; a NewsAPI adapter exists but is currently inactive. URL deduplication runs at this stage; individual source failures do not abort the run. Full-text enrichment only runs for articles inside the three-day ingest window, with at most four concurrent requests per host and one retry on transient errors. Fetch-failure warnings are refreshed while a source remains unavailable and closed after a successful fetch; a reachable feed whose newest entry is older than 30 days gets its own `Feed veraltet` warning. Anthropic news is read from the official sitemap and article pages, The Batch from the official deeplearning.ai feed. The a16z newsletter uses its official `www.a16z.news/feed` address.
+**1. Ingest:** 19 adapters fetch RSS/Atom feeds and normalise each article into a shared schema (`titel`, `url`, `datum`, `quelle`, `rohtext`). Adapters for a16z, Heise Online, Golem and the Google Workspace blog (title only) apply keyword filters before passing articles downstream; a NewsAPI adapter exists but is currently inactive. URL deduplication runs at this stage; individual source failures do not abort the run. Full-text enrichment only runs for articles inside the three-day ingest window, with at most four concurrent requests per host and one retry on transient errors. Fetch-failure warnings are refreshed while a source remains unavailable and closed after a successful fetch; a reachable feed whose newest entry is older than 30 days gets its own `Feed veraltet` warning. Anthropic news is read from the official sitemap and article pages, The Batch from the official deeplearning.ai feed. The a16z newsletter uses its official `www.a16z.news/feed` address.
 
 **2. Score:** Claude Haiku scores for a product owner moving towards building with AI (profile in `lib/persona.js`): models and capabilities, agent practice and evals, AI in digital products, measurable evidence, and regulation with product consequences. Topics without an AI core, gadgets, media disputes and funding news score 2 at most. Plugin versions, SDK plumbing and infrastructure without a clear personal benefit score below publication level. Shared title words no longer increase scores.
 
@@ -76,14 +76,14 @@ A Watchdog workflow (07:00 UTC) monitors the daily run and retriggers after fail
 
 ```mermaid
 flowchart TD
-    subgraph Sources["15 sources (RSS / Atom)"]
-        S1["Labs<br/>Anthropic · HuggingFace"]
+    subgraph Sources["19 sources (RSS / Atom)"]
+        S1["Labs and vendors<br/>Anthropic · Claude Articles · OpenAI<br/>Google Workspace (AI-filtered) · HuggingFace"]
         S2["Practitioners<br/>Willison · Latent Space · Interconnects<br/>Ahead of AI · The Batch · Last Week in AI<br/>Yannic Kilcher"]
         S3["Community<br/>Hacker News"]
-        S4["Industry / Strategy<br/>The Verge (AI) · Ben Evans<br/>a16z (AI-filtered) · Heise (AI-filtered)<br/>Golem (AI-filtered)"]
+        S4["Industry / Strategy<br/>The Verge (AI) · Ben Evans<br/>a16z (AI-filtered) · Heise (AI-filtered)<br/>Golem (AI-filtered) · The Decoder"]
     end
 
-    Ingest["ingest.js<br/>15 adapters · shared schema<br/>URL dedup · SSRF-protected fetch"]
+    Ingest["ingest.js<br/>19 adapters · shared schema<br/>URL dedup · SSRF-protected fetch"]
     Pre["Pre-filter without LLM<br/>cross-day dedup (7 days)<br/>deterministic pre-score"]
     Score["score.js<br/>Claude Haiku 5.5 · batch or parallel<br/>event dedup"]
     Filter{"Score ≥ 4?"}
@@ -110,18 +110,20 @@ flowchart TD
 
 ---
 
-## Why these 15 sources (and not 50)
+## Why these 19 sources (and not 50)
 
 Most aggregators in this space sell source count as a feature. This one deliberately stays small and asymmetric. Each source earns its slot by covering a specific angle for a single reader: a senior PM moving towards hands-on AI building.
 
 | Layer | Sources | Why this slot exists |
 |---|---|---|
-| **Labs** | Anthropic, Hugging Face | First-party capability shifts. Anything filtered through a third party loses context. |
+| **Labs and vendors** | Anthropic, Claude Articles, OpenAI, Google Workspace Updates (AI-filtered), Hugging Face | First-party capability shifts and product updates. Anything filtered through a third party loses context. |
 | **Practitioners** | Simon Willison, Latent Space, Interconnects (Nathan Lambert), Ahead of AI (Sebastian Raschka), The Batch, Last Week in AI, Yannic Kilcher | People who *build* with the models and explain trade-offs. Highest signal-to-noise on what actually works. |
 | **Community** | Hacker News (front + Show HN, depriorised) | Captures release reactions and tooling discoveries the curated sources miss. Show HN is explicitly downscored to filter self-promotion. |
-| **Industry + strategy** | The Verge (AI section), Ben Evans, a16z (AI-filtered), Heise (AI-filtered, DACH lens), Golem (AI-filtered, DACH lens with developer focus) | Market and adoption context, kept separate from labs and practitioners so it does not dominate. |
+| **Industry + strategy** | The Verge (AI section), Ben Evans, a16z (AI-filtered), Heise (AI-filtered, DACH lens), Golem (AI-filtered, DACH lens with developer focus), The Decoder (German-language, AI only) | Market and adoption context, kept separate from labs and practitioners so it does not dominate. |
 
 Sources that were considered and rejected:
+- **Claude app release notes (Help Center)**: no feed found, and third-party scraper feeds are not used.
+- **Claude Platform release notes and Claude Code changelog**: official feeds exist, but they are API and version changelogs. Platform entries also differ only in the URL fragment, which URL deduplication drops.
 - **Generic tech news** (TechCrunch, The Verge, Wired AI sections): high volume, low signal density. Marketing rewrites of press releases.
 - **Pure paper feeds** (arXiv direct, papers-with-code firehose): too much noise without a practitioner-side filter. Curated practitioner sources catch the relevant papers anyway.
 - **Twitter/X scraping**: operationally hostile, terms-of-service grey zone, signal is already redistributed by the curated practitioners.
@@ -184,8 +186,8 @@ ingest.js              — Stage 1: fetch and normalise articles
 score.js               — Stage 2: relevance scoring via Claude Haiku
 deliver.js             — Stage 3: write-up, review loop, GitHub Issue
 weekly.js              — Sunday synthesis digest
-adapters/              — One adapter per source (16 source files + _base.js;
-                         15 wired into ingest.js, newsapi.js inactive)
+adapters/              — One adapter per source (20 source files + _base.js;
+                         19 wired into ingest.js, newsapi.js inactive)
 lib/                   — Shared modules: claude, github, http, store,
                          schema, config, topic-overlap, issue-format, …
 .github/workflows/     — daily-news.yml, weekly-digest.yml, watchdog,
@@ -229,7 +231,7 @@ The whole pipeline is repo-agnostic. `REPO_OWNER`/`REPO_NAME` derive from the st
 **Customise the editorial direction:**
 - `lib/scoring.js` `SCORE_SYSTEM`: what you find relevant (default: senior PM/PO moving towards AI builder)
 - `deliver.js` `WRITING_RULES` / `ARTIKEL_PROMPT`: the writing style and three-block structure; `lib/editorial.js` `WRITEUP_BLOCKS`: the word budget per block
-- `ingest.js` `ADAPTERS` array: which 15 sources to fetch (or replace them entirely)
+- `ingest.js` `ADAPTERS` array: which 19 sources to fetch (or replace them entirely)
 - `lib/config.js`: score thresholds, dedup parameters, model choice
 
 **Cost budget:** ~CHF 8/month at the default settings (Haiku for scoring with Batch API, Sonnet for writing). Toggle off Batch API with `SCORE_USE_BATCH=false` if you need synchronous behaviour.

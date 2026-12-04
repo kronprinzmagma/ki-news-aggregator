@@ -21,9 +21,12 @@ Drei Bausteine, sequenziell:
 
 ## Quellen (Baustein 1)
 
-- RSS/Atom-Feeds: Simon Willison, Latent Space, Anthropic News, Hacker News, Last Week in AI, The Verge (KI-Ressort), Hugging Face, Ahead of AI, Interconnects, The Batch, Yannic Kilcher, Ben Evans (Strategie/Markt), a16z News (`www.a16z.news/feed`, KI-gefiltert), Heise Online (DACH-Perspektive, KI-gefiltert), Golem (DACH-Perspektive mit Developer-Fokus, KI-gefiltert)
+- RSS/Atom-Feeds: Simon Willison, Latent Space, Anthropic News, Hacker News, Last Week in AI, The Verge (KI-Ressort), Hugging Face, Ahead of AI, Interconnects, The Batch, Yannic Kilcher, Ben Evans (Strategie/Markt), a16z News (`www.a16z.news/feed`, KI-gefiltert), Heise Online (DACH-Perspektive, KI-gefiltert), Golem (DACH-Perspektive mit Developer-Fokus, KI-gefiltert), Claude Articles (`claude.com/resources/articles/rss.xml`, Produktmeldungen zu den Claude-Apps), OpenAI News (`openai.com/news/rss.xml`), Google Workspace Updates (Titel-gefiltert), The Decoder (deutschsprachig)
 - NewsAPI-Adapter existiert, ist aber aktuell nicht im Haupt-Ingest aktiviert
 - KI-Pattern-Filter bei a16z, Heise und Golem: nur Artikel mit AI-/KI-Keywords im Titel oder Rohtext kommen durch
+- Google Workspace: Filter nur auf den Titel (`WORKSPACE_AI_PATTERN` in `lib/config.js`: AI, Gemini, Agent, MCP, NotebookLM), weil Gemini in vielen Admin-Meldungen und Wochen-Zusammenfassungen nur am Rand vorkommt; AI-Meldungen ohne diese Wörter im Titel fallen weg. Abruf über `feeds.feedburner.com/GoogleAppsUpdates` (Ziel der offiziellen Blog-Weiterleitung, per HTTPS); der Feed liefert den Volltext
+- The Decoder: kein KI-Filter, Feed-Seiten 1 und 2 (je 10 Einträge, eine Seite deckt etwa einen Tag), «Webinar |»-Einträge ausgeschlossen; `cleanDecoderText` entfernt Bildnachweis, Abo-Werbung und «Im Kontext»-Titel. OpenAI: `cleanOpenAiText` schneidet die «Keep reading»-Titel ab
+- Ohne Adapter: Release Notes der Claude-Apps im Help Center (kein Feed gefunden); Claude Platform Release Notes (Feed vorhanden, aber API-Changelog mit Einträgen, die sich in der URL nur im Anker unterscheiden – `normalizeUrl` entfernt ihn); Claude-Code-Changelog (Feed vorhanden, Versionslisten)
 - Anthropic hat keinen RSS-Feed: Kandidaten aus `anthropic.com/sitemap.xml` (kürzlich geänderte `/news/`-Seiten), Titel/Text/Veröffentlichungsdatum von der Artikelseite. The Batch kommt aus dem offiziellen deeplearning.ai-Feed (Volltext in `content:encoded`). Keine Drittanbieter-Scraper-Feeds mehr.
 - Golem leitet Artikelabrufe auf eine Einwilligungs-Seite um; Volltext ist nicht erreichbar. Golem-Artikel behalten den (bereinigten) Teaser und gelten als `truncated` (Auto-Score 2) – die Quelle liefert so faktisch keine Issue-Artikel.
 

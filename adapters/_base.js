@@ -197,23 +197,24 @@ export function parseRss(xml, quelle, { decodeTitle = true } = {}) {
  * Artikel-URLs.
  */
 function extractAtomLink(entry) {
-  const relFirst = /<link\b[^>]*rel="alternate"[^>]*href="([^"]+)"/i.exec(entry);
+  // Attribute in doppelten oder einfachen Anführungszeichen (Blogger-Feeds).
+  const relFirst = /<link\b[^>]*rel=["']alternate["'][^>]*href=["']([^"']+)["']/i.exec(entry);
   if (relFirst) return relFirst[1];
-  const hrefFirst = /<link\b[^>]*href="([^"]+)"[^>]*rel="alternate"/i.exec(entry);
+  const hrefFirst = /<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']alternate["']/i.exec(entry);
   if (hrefFirst) return hrefFirst[1];
   // Links ohne rel-Attribut gelten in Atom als alternate.
   const linkTags = entry.match(/<link\b[^>]*>/gi) || [];
   for (const tag of linkTags) {
     if (/\brel=/i.test(tag)) continue;
-    const href = /href="([^"]+)"/i.exec(tag);
+    const href = /\bhref=["']([^"']+)["']/i.exec(tag);
     if (href) return href[1];
   }
-  const any = /<link\b[^>]*href="([^"]+)"/i.exec(entry);
+  const any = /<link\b[^>]*href=["']([^"']+)["']/i.exec(entry);
   return any ? any[1] : null;
 }
 
 /** Atom-Feed parsen, einheitliches Article-Schema zurückgeben. */
-export function parseAtom(xml, quelle) {
+export function parseAtom(xml, quelle, { maxLength = 2000 } = {}) {
   const articles = [];
   // \b[^>]*: matcht auch <entry xml:lang="..."> u.ä.
   const entryRegex = /<entry\b[^>]*>([\s\S]*?)<\/entry>/g;
@@ -233,7 +234,7 @@ export function parseAtom(xml, quelle) {
     const titel = decodeHtmlEntities(extractCdata(titleMatch[1]));
     const url = link.trim();
     const datum = publishedMatch ? parseDate(publishedMatch[1]) : null;
-    const rohtext = summaryMatch ? stripTags(decodeHtmlEntities(extractCdata(summaryMatch[1]))).slice(0, 2000) : '';
+    const rohtext = summaryMatch ? stripTags(decodeHtmlEntities(extractCdata(summaryMatch[1]))).slice(0, maxLength) : '';
 
     articles.push({ titel, url, datum, quelle: typeof quelle === 'function' ? quelle({ titel, url }) : quelle, rohtext });
   }

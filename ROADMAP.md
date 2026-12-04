@@ -21,6 +21,7 @@ Ziel: Breitere und gezieltere Abdeckung der relevanten KI-Communitys.
 - [x] Adapter: **Interconnects** (Nathan Lambert) – `adapters/interconnects.js`
 - [x] Adapter: **Yannic Kilcher** – `adapters/yannickilcher.js`, YouTube Atom-Feed
 - [x] HN-Adapter: Show-HN-Einträge als `hackernews-show` markiert, Scoring-Prompt deprioritisiert diese Quelle explizit
+- [x] Adapter für Produkt-Updates (2026-12-01): Claude Articles, OpenAI News, Google Workspace Updates (Titel-Filter), The Decoder – 19 aktive Adapter
 
 ---
 

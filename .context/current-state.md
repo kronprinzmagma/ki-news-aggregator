@@ -9,6 +9,14 @@ Der historische Goldstandard mit 38 Nutzerlabels bleibt unverändert. CI nutzt j
 
 Stand: 2026-12-01
 
+## Produkt-Updates der Anbieter als Quellen (2026-12-01)
+
+- Anlass: Abgleich der Dailys 24.–30.11.: Claude-Produktupdates und Google Workspace MCP/CLI wurden gar nicht gelesen.
+- Neu (19 aktive Adapter): `claudeblog`, `openai`, `googleworkspace` (Titel-Filter), `thedecoder`. `parseAtom` liest auch Attribute in einfachen Anführungszeichen. Scoring und Auswahl unverändert; `openai` stand schon in `LAB_QUELLEN` (Vorrang bei Gleichstand), die drei anderen neuen Quellen nicht.
+- Lokaler Ingest-Lauf: 117 Artikel, davon neu 23 (claudeblog 2, openai 2, thedecoder 19, googleworkspace 0 im 3-Tage-Fenster), keiner davon truncated.
+- Nicht gemessen: Abruf von openai.com aus GitHub Actions, Wirkung auf die Auswahl.
+- Lücke bleibt: Release Notes der Claude-Apps (Help Center, kein Feed gefunden; z.B. Computer Use für Team/Enterprise am 20.11.). Platform-Release-Notes und Claude-Code-Changelog haben Feeds, bewusst nicht eingebaut (siehe CLAUDE.md).
+
 ## Daily-Qualitätsprüfung 25.–30.11. und Korrekturen (2026-12-01)
 
 - Befund: alle sechs Läufe grün (0.29–0.42 USD/Tag), Texte gut. Menge schwankt (5, 2, 3, 5, 5, 1). Drei am 26.11. von der Review abgelehnte Artikel (Riemann, Multi-Agenten-Training) erschienen am 29.11. doch.
