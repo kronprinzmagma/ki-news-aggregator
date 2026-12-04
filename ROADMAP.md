@@ -217,3 +217,14 @@ Ziel: Befunde des tiefgreifenden Multi-Agenten-Reviews vollständig umsetzen und
 - [x] Ausgabefilter vor dem Issue (`stripModelMarkup`, 2026-11-23): keine HTML-Kommentare (gefälschte Meta-Marker), rohen Tags oder Checkbox-Zeilen aus Modelltext; Injection-Fälle T13/T14
 - [x] Haupttext-Extraktion mit defuddle, eigene Suchmuster als Rückfall (`lib/readable.js`)
 - [x] Semgrep-Prüfung in CI (vorerst nur Warnung), CI auf Node 26
+
+## Phase 13 – Review-Routine für laufende Qualität (ab 2026-12-04)
+
+Ziel (Nils): Die wichtigsten News sind abgedeckt, sauber aufbereitet, und für PO/PM ist die Relevanz klar. Konzept und Referenzen: `docs/specs/SPEC-review-routine.md`. Ein Baustein pro PR, jeweils mit Test und Doku-Check.
+
+- [ ] A Abdeckungs-Abgleich jede Woche gegen Wochenrückblicke; jede Lücke mit Ursache (Quelle fehlt / Score < 4 / nicht ausgewählt), Recall in `assets/stats.json`
+- [ ] C Fehlerarten-Katalog: einmalige Durchsicht von 30–50 Daily-Artikeln mit Pass/Fail und einem Satz Kritik (`evals/review-ui/`), jeder Fehler wird Regressionsfall
+- [ ] B Prüf-KI auf Ja/Nein-Kriterien mit Begründung, fester Anker-Satz (10–15 Texte) gegen Urteils-Drift, Übereinstimmung mit Nils als Cohens Kappa
+- [ ] D Feedback auf eine Wochenfrage im Weekly reduzieren (wertvollster, überflüssigster Artikel, was fehlte)
+- [ ] E Wochenbericht mit höchstens drei Änderungsvorschlägen als PR, je mit Eval vorher/nachher (ersetzt den offenen Punkt «PR-Mechanismus» aus Phase 5)
+- [ ] Später: GEPA/DSPy für den Scoring-Prompt erst ab ≥ 60 unabhängigen Labels mit Testsplit
