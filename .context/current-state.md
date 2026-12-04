@@ -7,7 +7,11 @@ Der historische Goldstandard mit 38 Nutzerlabels bleibt unverändert. CI nutzt j
 
 # Current State
 
-Stand: 2026-12-01
+Stand: 2026-12-04
+
+## Abdeckungs-Abgleich (2026-12-04, Roadmap Phase 13 Baustein A)
+
+Neu: `lib/coverage.js`, `scripts/coverage-check.js`, `.github/workflows/coverage-check.yml` (sonntags 09:00 UTC). Vergleicht die Meldungen aus Latent Space AINews und Last Week in AI mit den Artikeln der Woche und nennt je Lücke die Ursache (Quelle / Scoring / Auswahl). Issue «Abdeckung KW xx», Verlauf `assets/coverage.json` → `assets/stats.json` → Stats-Seite. Offen: Bausteine C, B, D, E der Phase 13.
 
 ## Produkt-Updates der Anbieter als Quellen (2026-12-01)
 

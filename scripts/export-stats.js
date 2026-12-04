@@ -9,6 +9,8 @@
  * - Kosten/Tokens pro Tag und Stage (usage_log) inkl. Cache-Hit-Rate
  * - Artikel pro Quelle in den Issues (issue_articles)
  * - Adapter-Health (Artikel pro Adapter, letzte 14 Läufe)
+ * - Abdeckung (Recall gegen Wochenrückblicke) aus assets/coverage.json, das
+ *   der wöchentliche Abgleich (scripts/coverage-check.js) fortschreibt
  *
  * Verwendung: node scripts/export-stats.js
  */
@@ -22,6 +24,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DB_FILE = process.env.KI_NEWS_DB || path.join(REPO_ROOT, 'ki-news.db');
 const OUT_FILE = path.join(REPO_ROOT, 'assets', 'stats.json');
+const COVERAGE_FILE = path.join(REPO_ROOT, 'assets', 'coverage.json');
 
 const LOOKBACK_DAYS = 60;
 
@@ -75,6 +78,12 @@ const issueCount = db.prepare('SELECT COUNT(*) AS n FROM issues WHERE run_date >
 
 db.close();
 
+// Abdeckung: letzte 12 Wochen; fehlt die Datei, bleibt das Feld leer.
+let coverage = [];
+try {
+  coverage = (JSON.parse(await fs.readFile(COVERAGE_FILE, 'utf-8')).history || []).slice(-12);
+} catch { /* noch kein Abgleich gelaufen */ }
+
 const stats = {
   generated_at: new Date().toISOString(),
   lookback_days: LOOKBACK_DAYS,
@@ -82,6 +91,7 @@ const stats = {
   usage_daily: usageDaily,
   issue_sources: issueSources,
   adapter_health: adapterHealth,
+  coverage,
 };
 
 await fs.mkdir(path.dirname(OUT_FILE), { recursive: true });

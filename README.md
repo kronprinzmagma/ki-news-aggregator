@@ -68,7 +68,7 @@ Three stages run sequentially:
 08:00 UTC Sunday    →  weekly.js → GitHub Issue
 ```
 
-A Watchdog workflow (07:00 UTC) monitors the daily run and retriggers after failed publishes or other failed runs. A Close-Old-Issues workflow (07:30 UTC) archives stale issues automatically. `publish-archive.yml` rebuilds the GitHub Pages archive after each successful daily or weekly run, with a daily 09:00 UTC fallback; `feedback-loop.yml` runs on Sundays at 10:00 UTC.
+A Watchdog workflow (07:00 UTC) monitors the daily run and retriggers after failed publishes or other failed runs. A Close-Old-Issues workflow (07:30 UTC) archives stale issues automatically. `publish-archive.yml` rebuilds the GitHub Pages archive after each successful daily or weekly run, with a daily 09:00 UTC fallback; `coverage-check.yml` runs on Sundays at 09:00 UTC (weekly coverage check against the Latent Space AINews and Last Week in AI recaps, one issue "Abdeckung KW xx" with the cause of every gap, recall history in `assets/coverage.json`); `feedback-loop.yml` runs on Sundays at 10:00 UTC.
 
 ---
 
@@ -193,7 +193,7 @@ lib/                   — Shared modules: claude, github, http, store,
 .github/workflows/     — daily-news.yml, weekly-digest.yml, watchdog,
                          close-old-issues, eval.yml, publish-archive.yml,
                          test.yml (ESLint + tests with coverage),
-                         feedback-loop.yml, audio-backfill.yml,
+                         feedback-loop.yml, coverage-check.yml, audio-backfill.yml,
                          embedding-dedup-eval.yml, injection.yml (manual),
                          semgrep.yml (warning only)
 scripts/               — Archive build, stats export, feedback promotion,

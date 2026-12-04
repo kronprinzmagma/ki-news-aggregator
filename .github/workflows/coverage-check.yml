@@ -1,0 +1,92 @@
+name: Abdeckungs-Abgleich
+
+# Wöchentliche Prüfung: Waren die wichtigsten KI-Meldungen der Woche im Daily?
+# scripts/coverage-check.js holt die Wochenrückblicke (Latent Space AINews,
+# Last Week in AI), gleicht ihre Meldungen mit den Artikeln der Pipeline ab,
+# nennt für jede Lücke die Ursache (Quelle fehlt / Score unter 4 / nicht
+# ausgewählt) und legt das Issue «Abdeckung KW xx» an. Der Recall-Verlauf
+# landet in assets/coverage.json und über export-stats.js in assets/stats.json.
+#
+# Geprüft wird die Woche, die vor 7 Tagen oder früher endete: Last Week in AI
+# erscheint erst dienstags nach der Woche.
+
+on:
+  schedule:
+    # Sonntags 09:00 UTC – nach Daily (05:30) und Weekly (08:00), vor dem Feedback-Loop (10:00)
+    - cron: '0 9 * * 0'
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Wochenbeginn YYYY-MM-DD (leer = Standardwoche)'
+        required: false
+      to:
+        description: 'Wochenende YYYY-MM-DD (leer = Standardwoche)'
+        required: false
+
+concurrency:
+  group: coverage-check
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      # assets/coverage.json und assets/stats.json werden committet
+      contents: write
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GH_PAT: ${{ secrets.GH_PAT }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+          token: ${{ secrets.GH_PAT }}
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore SQLite run history (read-only)
+        # Artikel, Scores und veröffentlichte Artikel der Woche. Kein Save:
+        # dieser Workflow schreibt nicht in die DB.
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ki-news.db*
+          key: ki-news-db-${{ runner.os }}-coverage-${{ github.run_id }}
+          restore-keys: |
+            ki-news-db-${{ runner.os }}-
+
+      - name: Abdeckungs-Abgleich
+        # Eingaben über env statt direkt im Skript (Actions-Script-Injection-Härtung).
+        env:
+          FROM_INPUT: ${{ github.event.inputs.from }}
+          TO_INPUT: ${{ github.event.inputs.to }}
+        run: |
+          if [ -n "$FROM_INPUT" ] && [ -n "$TO_INPUT" ]; then
+            node scripts/coverage-check.js --from "$FROM_INPUT" --to "$TO_INPUT"
+          else
+            node scripts/coverage-check.js
+          fi
+
+      - name: Export stats
+        if: success()
+        run: node scripts/export-stats.js
+
+      - name: Commit Recall-Verlauf (if changed)
+        if: success()
+        run: |
+          if [ -n "$(git status --porcelain assets/coverage.json assets/stats.json)" ]; then
+            git config user.name "ki-news-bot"
+            git config user.email "noreply@github.com"
+            git add assets/coverage.json
+            [ -f assets/stats.json ] && git add assets/stats.json
+            git commit -m "chore(coverage): Abdeckung ${GITHUB_RUN_ID}"
+            git push
+          else
+            echo "Keine Änderung am Recall-Verlauf."
+          fi

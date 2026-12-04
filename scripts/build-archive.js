@@ -447,6 +447,14 @@ function buildStatsPage(stats) {
   const adapterRows = stats.adapter_health.map(a => `
     <tr><td>${escapeHtml(a.adapter)}</td><td style="text-align:right">${a.total_fetched}</td><td style="text-align:right">${a.total_truncated}</td><td style="text-align:right">${a.error_runs > 0 ? `⚠ ${a.error_runs}` : '–'}</td></tr>`).join('');
 
+  const coverageRows = (stats.coverage || []).map(c => `
+    <tr><td style="white-space:nowrap">KW ${c.kw}</td><td style="text-align:right">${c.meldungen}</td><td style="text-align:right">${c.recall ?? '–'} %</td><td style="text-align:right">${c.recall_hoch ?? '–'} %</td><td style="text-align:right">${c.quellenluecke} / ${c.scoring} / ${c.auswahl}</td></tr>`).join('');
+  const coverageTable = coverageRows ? `
+    <h3>Abdeckung gegen Wochenrückblicke</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+      <tr><th style="text-align:left">Woche</th><th style="text-align:right">Meldungen</th><th style="text-align:right">Recall</th><th style="text-align:right">Recall «hoch»</th><th style="text-align:right">Lücken Quelle / Scoring / Auswahl</th></tr>${coverageRows}
+    </table>` : '';
+
   return `
 <section class="section">
   <h2>Pipeline-Statistik (letzte ${stats.lookback_days} Tage)</h2>
@@ -462,6 +470,7 @@ function buildStatsPage(stats) {
     <table style="width:100%;border-collapse:collapse;font-size:.9rem">
       <tr><th style="text-align:left">Adapter</th><th style="text-align:right">Artikel</th><th style="text-align:right">Truncated</th><th style="text-align:right">Fehler-Läufe</th></tr>${adapterRows}
     </table>
+    ${coverageTable}
     <p style="color:var(--muted);font-size:.85rem">Stand: ${escapeHtml(stats.generated_at.slice(0, 16).replace('T', ' '))} UTC – Quelle: usage_log/adapter_health (SQLite), exportiert vom Daily-Lauf.</p>
   </article>
 </section>`;
