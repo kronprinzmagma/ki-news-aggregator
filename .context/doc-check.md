@@ -20,11 +20,11 @@ Für jede geänderte Datei: Welche der unten stehenden Doku-Punkte sind davon be
 - [ ] Quellenliste vollständig (aktuell **19 aktive Adapter** + NewsAPI inaktiv)
 - [ ] Score-Schwelle korrekt: `>= 4` ins Issue; scored-JSON enthält alle erfolgreich bewerteten Artikel
 - [ ] Weekly-Digest-Abschnitt vorhanden und aktuell (themen-zentriert, 3 Themen, optional Audio)
-- [ ] Schedule korrekt: Daily 05:30 UTC, Weekly 08:00 UTC sonntags, Feedback-Loop 10:00 UTC sonntags
+- [ ] Schedule korrekt: Daily 05:30 UTC, Weekly 08:00 UTC sonntags, Abdeckung 09:00 UTC sonntags, Feedback-Loop 10:00 UTC sonntags
 - [ ] Tagesübergreifende Dedup korrekt: **7 Tage Lookback** (`CROSS_DAY_DEDUP_LOOKBACK`), Issue des laufenden Tages ausgeschlossen
 - [ ] Review-Schlaufe (**6 Ebenen**, inkl. `comprehension_nontechnical`) + Rewrite-Loop beschrieben
 - [ ] Volltext-Gate (`thin_content_filtered`) erwähnt
-- [ ] lib/-Modulliste aktuell (inkl. `url`, `concurrency`)
+- [ ] lib/-Modulliste aktuell (inkl. `url`, `concurrency`, `coverage`)
 - [ ] Keine veralteten „geplant"-Markierungen für bereits implementierte Features
 
 ### README.md
@@ -33,7 +33,7 @@ Für jede geänderte Datei: Welche der unten stehenden Doku-Punkte sind davon be
 - [ ] Daily normalerweise 150–220 Wörter, max. 300; praktischer Hinweis ohne Pflichtübung; Weekly etwa 650–800, max. 900 Wörter
 - [ ] Feedback-Checkbox-Labels: `Besonders wertvoll` / `Später weiterverfolgen` / `Zu kompliziert erklärt` / `Thema nicht relevant`
 - [ ] Promote-Logik: `wertvoll → 5` (zu_kompliziert blockiert NICHT, nur `poor_writeup`-Flag); `irrelevant UND NICHT wertvoll → 1`
-- [ ] Workflow-Liste vollständig (inkl. test.yml, feedback-loop.yml, audio-backfill.yml, injection.yml, semgrep.yml)
+- [ ] Workflow-Liste vollständig (inkl. test.yml, feedback-loop.yml, coverage-check.yml, audio-backfill.yml, injection.yml, semgrep.yml)
 - [ ] ENV-Variablen-Block aktuell (`KI_NEWS_DB`, `PAGES_URL`, `NEWSAPI_KEY`, `SCORE_USE_BATCH`, `RUN_DATE`, `KI_NEWS_SCORE_MODEL`, `KI_NEWS_DELIVER_MODEL`, `LAME_PATH`, `FFMPEG_PATH`)
 - [ ] Quellen-Tabelle und Mermaid-Diagramm konsistent mit aktiven Adaptern
 
