@@ -34,10 +34,12 @@ test('articlesForCoverage liefert bestes Score im Fenster, Begründung und Verö
   assert.deepEqual([by.auswahl.score, by.auswahl.begruendung, by.auswahl.veroeffentlicht], [4, 'doch gut', false]);
 });
 
-test('htmlToText entfernt verschachteltes und kodiertes Markup vollständig', async () => {
+test('htmlToText entfernt Markup über den DOM-Parser vollständig', async () => {
   const { htmlToText } = await import('../lib/coverage.js');
-  for (const html of ['<scr<b>ipt>alert(1)</script>', '&lt;script&gt;x', '<p>a<script>b()</script></p>']) {
-    assert.doesNotMatch(htmlToText(html), /<\s*script/i, html);
+  for (const html of ['<scr<b>ipt>alert(1)</script>', '<p>a<script>b()</script></p>']) {
+    assert.doesNotMatch(htmlToText(html), /<\s*script|b\(\)/i, html);
   }
+  // Kodierte Zeichen bleiben reiner Text (die Ausgabe geht nur in den Extraktions-Prompt).
+  assert.equal(htmlToText('&lt;b&gt; &amp; Co'), '<b> & Co');
   assert.equal(htmlToText('<a href="https://x.com/a">Link <i>i</i></a>'), 'Link i [https://x.com/a]');
 });
