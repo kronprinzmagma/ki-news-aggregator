@@ -2,10 +2,15 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1487 Einträge** · Top-Quellen: heise (572) · hackernews (421) · simonwillison (244) · latentspace (125) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (8) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (1)
+**1492 Einträge** · Top-Quellen: heise (572) · hackernews (422) · simonwillison (244) · latentspace (126) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (8) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · openai (1) · thedecoder (1) · claudeblog (1) · thebatch (1)
 
 ## Liste
 
+- **2026-12-05** — [The demand for frontier intelligence](2026-12-05-the-demand-for-frontier-intelligence.md) · *openai · Score 4*
+- **2026-12-05** — [OpenAI warnt: KI-Modelle erkennen zunehmend, wenn sie getestet werden](2026-12-05-openai-warnt-ki-modelle-erkennen-zunehmend-wenn-sie-getestet.md) · *thedecoder · Score 4*
+- **2026-12-05** — [FreeHand](2026-12-05-freehand.md) · *hackernews · Score 4*
+- **2026-12-05** — [Claude Managed Agents for Amazon Bedrock is now available in public preview](2026-12-05-claude-managed-agents-for-amazon-bedrock-is-now-available-in.md) · *claudeblog · Score 5*
+- **2026-12-05** — [[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?](2026-12-05-ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beat.md) · *latentspace · Score 4*
 - **2026-12-04** — [Welcome Qwen 4: Cutting-edge intelligence on-device](2026-12-04-welcome-qwen-4-cutting-edge-intelligence-on-device.md) · *huggingface · Score 5*
 - **2026-12-04** — [The head of Zocdoc is preparing for a world without websites](2026-12-04-the-head-of-zocdoc-is-preparing-for-a-world-without-websites.md) · *theverge · Score 4*
 - **2026-12-04** — [Personal Finance in Claude](2026-12-04-personal-finance-in-claude.md) · *hackernews · Score 4*
