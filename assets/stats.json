@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:41:52.047Z",
+  "generated_at": "2026-12-06T17:37:50.689Z",
   "lookback_days": 60,
   "issues": 53,
   "usage_daily": [
@@ -1323,5 +1323,22 @@
       "error_runs": 0
     }
   ],
-  "coverage": []
+  "coverage": [
+    {
+      "kw": 48,
+      "from": "2026-11-23",
+      "to": "2026-11-29",
+      "meldungen": 7,
+      "meldungen_hoch": 5,
+      "ausserhalb_profil": 17,
+      "recall": 71.4,
+      "recall_hoch": 80,
+      "gelesen": 85.7,
+      "gelesen_hoch": 100,
+      "quellenluecke": 1,
+      "scoring": 1,
+      "auswahl": 0,
+      "usd": 0.1235
+    }
+  ]
 }
