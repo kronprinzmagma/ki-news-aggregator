@@ -2,10 +2,15 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1492 Einträge** · Top-Quellen: heise (572) · hackernews (422) · simonwillison (244) · latentspace (126) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (8) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · openai (1) · thedecoder (1) · claudeblog (1) · thebatch (1)
+**1497 Einträge** · Top-Quellen: heise (572) · hackernews (423) · simonwillison (244) · latentspace (126) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (8) · lastweekinai (7) · venturebeat (5) · thedecoder (4) · aheadofai (4) · claudeblog (2) · openai (1) · thebatch (1)
 
 ## Liste
 
+- **2026-12-06** — [Understanding the business value of Claude Code](2026-12-06-understanding-the-business-value-of-claude-code.md) · *claudeblog · Score 4*
+- **2026-12-06** — [The bitter lesson for agent memory](2026-12-06-the-bitter-lesson-for-agent-memory.md) · *hackernews · Score 4*
+- **2026-12-06** — [OpenAIs GPT-6 Astra knackt schwerstes Cyber-Testnetz des britischen AI Security Institute ohne menschliche Hilfe](2026-12-06-openais-gpt-6-astra-knackt-schwerstes-cyber-testnetz-des-bri.md) · *thedecoder · Score 4*
+- **2026-12-06** — [Kleines Qwen-Modell war auf Hugging Face so beliebt wie noch keine andere KI](2026-12-06-kleines-qwen-modell-war-auf-hugging-face-so-beliebt-wie-noch.md) · *thedecoder · Score 4*
+- **2026-12-06** — [Ai2 baut Mini-Internet für 17 Dollar und trainiert darin einen Recherche-Agenten, der im echten Web besteht](2026-12-06-ai2-baut-mini-internet-fur-17-dollar-und-trainiert-darin-ein.md) · *thedecoder · Score 4*
 - **2026-12-05** — [The demand for frontier intelligence](2026-12-05-the-demand-for-frontier-intelligence.md) · *openai · Score 4*
 - **2026-12-05** — [OpenAI warnt: KI-Modelle erkennen zunehmend, wenn sie getestet werden](2026-12-05-openai-warnt-ki-modelle-erkennen-zunehmend-wenn-sie-getestet.md) · *thedecoder · Score 4*
 - **2026-12-05** — [FreeHand](2026-12-05-freehand.md) · *hackernews · Score 4*
