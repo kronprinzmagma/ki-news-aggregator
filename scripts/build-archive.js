@@ -58,7 +58,9 @@ function ghRequest(pathSuffix, accept = 'application/vnd.github+json') {
         if (res.statusCode >= 400) return reject(new Error(`GitHub API ${res.statusCode}: ${data.slice(0, 200)}`));
         resolve({ status: res.statusCode, body: data, headers: res.headers });
       });
+      res.on('error', reject);
     });
+    req.setTimeout(30_000, () => req.destroy(new Error('GitHub API Timeout nach 30s')));
     req.on('error', reject);
     req.end();
   });
@@ -136,7 +138,7 @@ function downloadFile(url, destPath) {
     function doGet(currentUrl, redirectsLeft) {
       if (redirectsLeft <= 0) return reject(new Error(`Zu viele Redirects: ${url}`));
       const urlObj = new URL(currentUrl);
-      https.get({
+      const req = https.get({
         hostname: urlObj.hostname,
         path: urlObj.pathname + urlObj.search,
         headers: { 'User-Agent': 'ki-news-aggregator-archive-builder' },
@@ -154,7 +156,10 @@ function downloadFile(url, destPath) {
         res.on('data', c => chunks.push(c));
         res.on('end', () => fs.writeFile(destPath, Buffer.concat(chunks)).then(resolve).catch(reject));
         res.on('error', reject);
-      }).on('error', reject);
+      });
+      // Limit gilt für Funkstille, nicht für die gesamte Downloaddauer.
+      req.setTimeout(60_000, () => req.destroy(new Error(`Download Timeout nach 60s: ${currentUrl}`)));
+      req.on('error', reject);
     }
     doGet(url, 5);
   });
