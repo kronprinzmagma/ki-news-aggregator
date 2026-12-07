@@ -2,10 +2,12 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1497 Einträge** · Top-Quellen: heise (572) · hackernews (423) · simonwillison (244) · latentspace (126) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (8) · lastweekinai (7) · venturebeat (5) · thedecoder (4) · aheadofai (4) · claudeblog (2) · openai (1) · thebatch (1)
+**1499 Einträge** · Top-Quellen: heise (572) · hackernews (423) · simonwillison (244) · latentspace (126) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (9) · lastweekinai (7) · venturebeat (5) · thedecoder (4) · aheadofai (4) · openai (2) · claudeblog (2) · thebatch (1)
 
 ## Liste
 
+- **2026-12-07** — [Sierra completes 3 months of work in 2 days with Codex](2026-12-07-sierra-completes-3-months-of-work-in-2-days-with-codex.md) · *openai · Score 4*
+- **2026-12-07** — [Nvidia, Microsoft, and OpenAI team up to connect AI agents](2026-12-07-nvidia-microsoft-and-openai-team-up-to-connect-ai-agents.md) · *theverge · Score 4*
 - **2026-12-06** — [Understanding the business value of Claude Code](2026-12-06-understanding-the-business-value-of-claude-code.md) · *claudeblog · Score 4*
 - **2026-12-06** — [The bitter lesson for agent memory](2026-12-06-the-bitter-lesson-for-agent-memory.md) · *hackernews · Score 4*
 - **2026-12-06** — [OpenAIs GPT-6 Astra knackt schwerstes Cyber-Testnetz des britischen AI Security Institute ohne menschliche Hilfe](2026-12-06-openais-gpt-6-astra-knackt-schwerstes-cyber-testnetz-des-bri.md) · *thedecoder · Score 4*
