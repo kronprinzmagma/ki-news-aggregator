@@ -90,7 +90,7 @@ test('Batch: abgebrochener Resultat-Download bricht ab statt offen zu bleiben', 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 // Läuft als eigener Prozess auf einer Kopie, damit kein echtes _site/ ersetzt wird.
-async function archiv(t, { seite = ok({ body_html: '<p>Inhalt</p>' }), mp3 = ok('mp3') } = {}) {
+async function archiv(t, { seite = ok({ body_html: '<p>Inhalt</p>' }), mp3 = ok('mp3'), liste } = {}) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'archiv-test-'));
   for (const name of ['lib', 'scripts', 'package.json']) {
     await fs.cp(path.join(repo, name), path.join(dir, name), { recursive: true });
@@ -100,7 +100,7 @@ async function archiv(t, { seite = ok({ body_html: '<p>Inhalt</p>' }), mp3 = ok(
     if (req.url.includes('labels=summary')) return ok([issue]);
     if (req.url.includes('labels=weekly-digest')) return ok([]);
     if (req.url.includes('/releases/tags/')) {
-      return ok({ assets: [{ name: 'daily-2026-01-01.mp3', size: 3, browser_download_url: 'https://github.com/audio.mp3' }] });
+      return liste || ok({ assets: [{ name: 'daily-2026-01-01.mp3', size: 3, browser_download_url: 'https://github.com/audio.mp3' }] });
     }
     if (req.url === '/audio.mp3') return mp3;
     return seite;
@@ -126,25 +126,30 @@ async function archiv(t, { seite = ok({ body_html: '<p>Inhalt</p>' }), mp3 = ok(
       (err, stdout, stderr) => resolve({ err, text: stdout + stderr }),
     );
   });
-  assert.equal(ausgabe.err, null, ausgabe.text);
+  assert.ok(!ausgabe.err?.killed, `Build blieb hängen: ${ausgabe.text}`);
   const lies = (datei) => fs.readFile(path.join(dir, '_site', datei), 'utf-8');
-  return { text: ausgabe.text, lies };
+  return { code: ausgabe.err ? ausgabe.err.code : 0, text: ausgabe.text, lies };
 }
 
 test('Archiv: normaler Erfolg', { timeout: 15000 }, async t => {
-  const { lies } = await archiv(t);
+  const { code, text, lies } = await archiv(t);
+  assert.equal(code, 0, text);
   assert.match(await lies('daily/2026-01-01.html'), /Inhalt/);
   assert.match(await lies('feed-daily.xml'), /github\.io\/ki-news-aggregator\/audio\//);
 });
 
-test('Archiv: hängende Seitenabfrage endet mit Warnung statt zu blockieren', { timeout: 15000 }, async t => {
-  const { text, lies } = await archiv(t, { seite: haengt });
-  assert.match(text, /GitHub API Timeout/);
-  assert.match(await lies('index.html'), /KI Daily/);
-});
+for (const [stelle, name] of [['liste', 'Audio-Liste'], ['seite', 'Issue-Seite'], ['mp3', 'MP3-Download']]) {
+  for (const [art, stoerung] of [['Zeitlimit', haengt], ['Abbruch', abbruch]]) {
+    test(`Archiv: ${art} bei ${name} endet mit Exit 1 (kein Deploy)`, { timeout: 15000 }, async t => {
+      const { code, text } = await archiv(t, { [stelle]: stoerung });
+      assert.equal(code, 1, text);
+      assert.match(text, /Site unvollständig, kein Deploy/);
+    });
+  }
 
-test('Archiv: hängender Audio-Download fällt auf die Releases-URL zurück', { timeout: 15000 }, async t => {
-  const { text, lies } = await archiv(t, { mp3: haengt });
-  assert.match(text, /Download Timeout/);
-  assert.match(await lies('feed-daily.xml'), /https:\/\/github\.com\/audio\.mp3/);
-});
+  test(`Archiv: HTTP 504 bei ${name} bleibt beim bisherigen Rückfall`, { timeout: 15000 }, async t => {
+    const fehler = (res) => { res.statusCode = 504; res.end('Gateway Timeout'); };
+    const { code, text } = await archiv(t, { [stelle]: fehler });
+    assert.equal(code, 0, text);
+  });
+}
