@@ -1,28 +1,8 @@
 {
-  "generated_at": "2026-12-07T20:42:06.243Z",
+  "generated_at": "2026-12-08T17:07:45.336Z",
   "lookback_days": 60,
   "issues": 53,
   "usage_daily": [
-    {
-      "run_date": "2026-10-08",
-      "stage": "deliver",
-      "calls": 10,
-      "input_tokens": 26290,
-      "output_tokens": 5556,
-      "cache_read": 1049,
-      "cache_creation": 1049,
-      "usd": 0.1665
-    },
-    {
-      "run_date": "2026-10-08",
-      "stage": "score",
-      "calls": 54,
-      "input_tokens": 125263,
-      "output_tokens": 8099,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.1658
-    },
     {
       "run_date": "2026-10-09",
       "stage": "deliver",
@@ -1122,6 +1102,26 @@
       "cache_read": 264900,
       "cache_creation": 2649,
       "usd": 0.0131
+    },
+    {
+      "run_date": "2026-12-08",
+      "stage": "deliver",
+      "calls": 10,
+      "input_tokens": 64810,
+      "output_tokens": 11412,
+      "cache_read": 2164,
+      "cache_creation": 4408,
+      "usd": 0.2552
+    },
+    {
+      "run_date": "2026-12-08",
+      "stage": "score",
+      "calls": 99,
+      "input_tokens": 113574,
+      "output_tokens": 22107,
+      "cache_read": 259602,
+      "cache_creation": 2649,
+      "usd": 0.0127
     }
   ],
   "issue_sources": [
@@ -1147,7 +1147,7 @@
     },
     {
       "quelle": "latentspace",
-      "articles": 7,
+      "articles": 8,
       "avg_score": 4
     },
     {
@@ -1157,7 +1157,7 @@
     },
     {
       "quelle": "thedecoder",
-      "articles": 4,
+      "articles": 5,
       "avg_score": 4
     },
     {
@@ -1171,35 +1171,35 @@
       "avg_score": 4.5
     },
     {
-      "quelle": "anthropic",
-      "articles": 2,
-      "avg_score": 4.5
-    },
-    {
       "quelle": "thebatch",
       "articles": 1,
       "avg_score": 5
+    },
+    {
+      "quelle": "anthropic",
+      "articles": 1,
+      "avg_score": 4
     }
   ],
   "adapter_health": [
     {
       "adapter": "huggingface",
       "runs": 14,
-      "total_fetched": 12903,
+      "total_fetched": 12917,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "openai",
-      "runs": 3,
-      "total_fetched": 4340,
+      "runs": 4,
+      "total_fetched": 5788,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "heise",
       "runs": 14,
-      "total_fetched": 479,
+      "total_fetched": 482,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1235,7 +1235,7 @@
       "adapter": "hackernews",
       "runs": 14,
       "total_fetched": 280,
-      "total_truncated": 36,
+      "total_truncated": 34,
       "error_runs": 0
     },
     {
@@ -1261,8 +1261,8 @@
     },
     {
       "adapter": "claudeblog",
-      "runs": 3,
-      "total_fetched": 148,
+      "runs": 4,
+      "total_fetched": 195,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1276,8 +1276,8 @@
     {
       "adapter": "golem",
       "runs": 14,
-      "total_fetched": 101,
-      "total_truncated": 101,
+      "total_fetched": 106,
+      "total_truncated": 106,
       "error_runs": 0
     },
     {
@@ -1288,16 +1288,23 @@
       "error_runs": 0
     },
     {
-      "adapter": "anthropic",
-      "runs": 14,
-      "total_fetched": 68,
+      "adapter": "thedecoder",
+      "runs": 4,
+      "total_fetched": 80,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
-      "adapter": "thedecoder",
-      "runs": 3,
-      "total_fetched": 60,
+      "adapter": "anthropic",
+      "runs": 14,
+      "total_fetched": 69,
+      "total_truncated": 0,
+      "error_runs": 0
+    },
+    {
+      "adapter": "googleworkspace",
+      "runs": 4,
+      "total_fetched": 16,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1307,13 +1314,6 @@
       "total_fetched": 15,
       "total_truncated": 0,
       "error_runs": 13
-    },
-    {
-      "adapter": "googleworkspace",
-      "runs": 3,
-      "total_fetched": 12,
-      "total_truncated": 0,
-      "error_runs": 0
     },
     {
       "adapter": "hackernews-show",

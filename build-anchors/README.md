@@ -2,10 +2,12 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1499 Einträge** · Top-Quellen: heise (572) · hackernews (423) · simonwillison (244) · latentspace (126) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (9) · lastweekinai (7) · venturebeat (5) · thedecoder (4) · aheadofai (4) · openai (2) · claudeblog (2) · thebatch (1)
+**1501 Einträge** · Top-Quellen: heise (572) · hackernews (423) · simonwillison (244) · latentspace (127) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (9) · lastweekinai (7) · thedecoder (5) · venturebeat (5) · aheadofai (4) · openai (2) · claudeblog (2) · thebatch (1)
 
 ## Liste
 
+- **2026-12-08** — [The Case for AI Systems Engineering](2026-12-08-the-case-for-ai-systems-engineering.md) · *latentspace · Score 4*
+- **2026-12-08** — [Anthropic rät Unternehmen: Erst prüfen, ob einfacher Code statt eines KI-Agenten reicht](2026-12-08-anthropic-rat-unternehmen-erst-prufen-ob-einfacher-code-stat.md) · *thedecoder · Score 4*
 - **2026-12-07** — [Sierra completes 3 months of work in 2 days with Codex](2026-12-07-sierra-completes-3-months-of-work-in-2-days-with-codex.md) · *openai · Score 4*
 - **2026-12-07** — [Nvidia, Microsoft, and OpenAI team up to connect AI agents](2026-12-07-nvidia-microsoft-and-openai-team-up-to-connect-ai-agents.md) · *theverge · Score 4*
 - **2026-12-06** — [Understanding the business value of Claude Code](2026-12-06-understanding-the-business-value-of-claude-code.md) · *claudeblog · Score 4*
