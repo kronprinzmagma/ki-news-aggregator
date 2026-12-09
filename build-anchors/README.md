@@ -2,10 +2,15 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1501 Einträge** · Top-Quellen: heise (572) · hackernews (423) · simonwillison (244) · latentspace (127) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (9) · lastweekinai (7) · thedecoder (5) · venturebeat (5) · aheadofai (4) · openai (2) · claudeblog (2) · thebatch (1)
+**1506 Einträge** · Top-Quellen: heise (573) · hackernews (423) · simonwillison (244) · latentspace (127) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · lastweekinai (7) · thedecoder (6) · venturebeat (5) · claudeblog (4) · aheadofai (4) · openai (2) · thebatch (1)
 
 ## Liste
 
+- **2026-12-09** — [Workload Authorization Grant: an open standard for secure agent access](2026-12-09-workload-authorization-grant-an-open-standard-for-secure-age.md) · *claudeblog · Score 4*
+- **2026-12-09** — [How Anthropic's engineers turn ideas into AI agents](2026-12-09-how-anthropic-s-engineers-turn-ideas-into-ai-agents.md) · *claudeblog · Score 4*
+- **2026-12-09** — [Google is rolling out its Gemini AI agent for work](2026-12-09-google-is-rolling-out-its-gemini-ai-agent-for-work.md) · *theverge · Score 5*
+- **2026-12-09** — [Canva bündelt Gestaltungs-KI im Assistenten Cora](2026-12-09-canva-bundelt-gestaltungs-ki-im-assistenten-cora.md) · *heise · Score 4*
+- **2026-12-09** — [Anthropic zieht Krypto-Bremse bei Claude, während eigener Forscher nächste Mathe-Durchbrüche ankündigt](2026-12-09-anthropic-zieht-krypto-bremse-bei-claude-wahrend-eigener-for.md) · *thedecoder · Score 5*
 - **2026-12-08** — [The Case for AI Systems Engineering](2026-12-08-the-case-for-ai-systems-engineering.md) · *latentspace · Score 4*
 - **2026-12-08** — [Anthropic rät Unternehmen: Erst prüfen, ob einfacher Code statt eines KI-Agenten reicht](2026-12-08-anthropic-rat-unternehmen-erst-prufen-ob-einfacher-code-stat.md) · *thedecoder · Score 4*
 - **2026-12-07** — [Sierra completes 3 months of work in 2 days with Codex](2026-12-07-sierra-completes-3-months-of-work-in-2-days-with-codex.md) · *openai · Score 4*
