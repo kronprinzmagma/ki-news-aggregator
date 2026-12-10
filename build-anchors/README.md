@@ -2,10 +2,15 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1506 Einträge** · Top-Quellen: heise (573) · hackernews (423) · simonwillison (244) · latentspace (127) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · lastweekinai (7) · thedecoder (6) · venturebeat (5) · claudeblog (4) · aheadofai (4) · openai (2) · thebatch (1)
+**1511 Einträge** · Top-Quellen: heise (573) · hackernews (424) · simonwillison (244) · latentspace (128) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · thedecoder (8) · lastweekinai (7) · claudeblog (5) · venturebeat (5) · aheadofai (4) · openai (2) · thebatch (1)
 
 ## Liste
 
+- **2026-12-10** — [KI-Modelle lernen erstmals substanziell durch eigenes Üben und kommen fast an menschliche Lernkurve heran](2026-12-10-ki-modelle-lernen-erstmals-substanziell-durch-eigenes-uben-u.md) · *thedecoder · Score 4*
+- **2026-12-10** — [Keep agents working while they wait for tools](2026-12-10-keep-agents-working-while-they-wait-for-tools.md) · *claudeblog · Score 5*
+- **2026-12-10** — [GitLab Pushes a Prompt Injection to Every Instance](2026-12-10-gitlab-pushes-a-prompt-injection-to-every-instance.md) · *hackernews · Score 4*
+- **2026-12-10** — [Claude Duet startet offiziell: Anthropics neuer Arbeitsagent soll E-Mails, Kalender und Chats eigenständig im Blick behalten](2026-12-10-claude-duet-startet-offiziell-anthropics-neuer-arbeitsagent-.md) · *thedecoder · Score 5*
+- **2026-12-10** — [[AINews] Nano Banana 3: Editability is All You Need](2026-12-10-ainews-nano-banana-3-editability-is-all-you-need.md) · *latentspace · Score 5*
 - **2026-12-09** — [Workload Authorization Grant: an open standard for secure agent access](2026-12-09-workload-authorization-grant-an-open-standard-for-secure-age.md) · *claudeblog · Score 4*
 - **2026-12-09** — [How Anthropic's engineers turn ideas into AI agents](2026-12-09-how-anthropic-s-engineers-turn-ideas-into-ai-agents.md) · *claudeblog · Score 4*
 - **2026-12-09** — [Google is rolling out its Gemini AI agent for work](2026-12-09-google-is-rolling-out-its-gemini-ai-agent-for-work.md) · *theverge · Score 5*
