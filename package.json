@@ -18,8 +18,8 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.16.0",
-    "globals": "^17.14.0",
-    "promptfoo": "^0.126.0"
+    "globals": "^17.15.0",
+    "promptfoo": "^0.127.0"
   },
   "overrides": {
     "@hono/node-server": "2.1.6",
