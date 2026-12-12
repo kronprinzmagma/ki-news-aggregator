@@ -38,6 +38,14 @@ if (!TOKEN) {
 
 // ─── HTTP-Helper ─────────────────────────────────────────────────────────────
 
+// Zeitlimit und Abbruch mitten in der Antwort machen die Site lückenhaft. Die
+// betroffenen catch-Blöcke merken sie vor, main() bricht am Ende ab, damit nicht
+// deployt wird. Andere Fehler (z. B. HTTP-Status) bleiben beim Rückfall.
+const haenger = [];
+function merkeHaenger(err) {
+  if (/^(GitHub API Timeout|Download Timeout|aborted$)/.test(err.message)) haenger.push(err.message);
+}
+
 function ghRequest(pathSuffix, accept = 'application/vnd.github+json') {
   return new Promise((resolve, reject) => {
     const req = https.request({
@@ -58,7 +66,9 @@ function ghRequest(pathSuffix, accept = 'application/vnd.github+json') {
         if (res.statusCode >= 400) return reject(new Error(`GitHub API ${res.statusCode}: ${data.slice(0, 200)}`));
         resolve({ status: res.statusCode, body: data, headers: res.headers });
       });
+      res.on('error', reject);
     });
+    req.setTimeout(30_000, () => req.destroy(new Error('GitHub API Timeout nach 30s')));
     req.on('error', reject);
     req.end();
   });
@@ -100,6 +110,7 @@ async function getAudioByDate() {
     }
     console.log(`[archive] ${daily.size} Daily- und ${weekly.size} Weekly-Audio-Folgen gefunden`);
   } catch (err) {
+    merkeHaenger(err);
     console.log(`[archive] Keine Audio-Assets (${err.message})`);
   }
   return { daily, weekly };
@@ -125,6 +136,7 @@ async function localizeAudioFiles(...maps) {
       audio.url = pagesUrl;
       console.log(`  ✓ audio/${audio.name} → Pages`);
     } catch (err) {
+      merkeHaenger(err);
       console.warn(`  ✗ audio/${audio.name} Download fehlgeschlagen (${err.message}) – Releases-URL als Fallback`);
     }
   }));
@@ -136,7 +148,7 @@ function downloadFile(url, destPath) {
     function doGet(currentUrl, redirectsLeft) {
       if (redirectsLeft <= 0) return reject(new Error(`Zu viele Redirects: ${url}`));
       const urlObj = new URL(currentUrl);
-      https.get({
+      const req = https.get({
         hostname: urlObj.hostname,
         path: urlObj.pathname + urlObj.search,
         headers: { 'User-Agent': 'ki-news-aggregator-archive-builder' },
@@ -154,7 +166,10 @@ function downloadFile(url, destPath) {
         res.on('data', c => chunks.push(c));
         res.on('end', () => fs.writeFile(destPath, Buffer.concat(chunks)).then(resolve).catch(reject));
         res.on('error', reject);
-      }).on('error', reject);
+      });
+      // Limit gilt für Funkstille, nicht für die gesamte Downloaddauer.
+      req.setTimeout(60_000, () => req.destroy(new Error(`Download Timeout nach 60s: ${currentUrl}`)));
+      req.on('error', reject);
     }
     doGet(url, 5);
   });
@@ -551,6 +566,7 @@ async function main() {
         teasers.set(item.issue.number, extractTeaser(html));
         console.log(`  ✓ ${item.kind}/${item.slug}.html`);
       } catch (err) {
+        merkeHaenger(err);
         console.warn(`  ✗ ${item.issue.title}: ${err.message}`);
       }
     }
@@ -664,6 +680,10 @@ ${weeklies.length > 0 ? `<section class="section">
   await fs.writeFile(path.join(OUT_DIR, '.nojekyll'), '', 'utf-8');
 
   console.log(`\n[archive] Fertig. ${all.length + 1} HTML-Files in ${OUT_DIR}`);
+
+  if (haenger.length > 0) {
+    throw new Error(`Site unvollständig, kein Deploy: ${haenger.length}× Zeitlimit/Abbruch (${haenger[0]})`);
+  }
 }
 
 main().catch(err => { console.error('[fatal]', err); process.exit(1); });
