@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1511 Einträge** · Top-Quellen: heise (573) · hackernews (424) · simonwillison (244) · latentspace (128) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · thedecoder (8) · lastweekinai (7) · claudeblog (5) · venturebeat (5) · aheadofai (4) · openai (2) · thebatch (1)
+**1515 Einträge** · Top-Quellen: heise (574) · hackernews (425) · simonwillison (244) · latentspace (128) · huggingface (38) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · thedecoder (8) · lastweekinai (7) · claudeblog (6) · venturebeat (5) · aheadofai (4) · openai (3) · thebatch (1)
 
 ## Liste
 
+- **2026-12-12** — [Work has a new rhythm with Claude Duet](2026-12-12-work-has-a-new-rhythm-with-claude-duet.md) · *claudeblog · Score 5*
+- **2026-12-12** — [How Mozilla used GPT-6 Cyber to find 146 Firefox bugs](2026-12-12-how-mozilla-used-gpt-6-cyber-to-find-146-firefox-bugs.md) · *openai · Score 4*
+- **2026-12-12** — [GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task](2026-12-12-gpt-6-3-astra-is-1-point-behind-claude-fable-5-2-at-4x-lower.md) · *hackernews · Score 5*
+- **2026-12-12** — [Google: Unternehmen weltweit erhalten Zugang zu „Gemini for business“](2026-12-12-google-unternehmen-weltweit-erhalten-zugang-zu-gemini-for-bu.md) · *heise · Score 4*
 - **2026-12-10** — [KI-Modelle lernen erstmals substanziell durch eigenes Üben und kommen fast an menschliche Lernkurve heran](2026-12-10-ki-modelle-lernen-erstmals-substanziell-durch-eigenes-uben-u.md) · *thedecoder · Score 4*
 - **2026-12-10** — [Keep agents working while they wait for tools](2026-12-10-keep-agents-working-while-they-wait-for-tools.md) · *claudeblog · Score 5*
 - **2026-12-10** — [GitLab Pushes a Prompt Injection to Every Instance](2026-12-10-gitlab-pushes-a-prompt-injection-to-every-instance.md) · *hackernews · Score 4*
