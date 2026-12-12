@@ -8,7 +8,7 @@ article_title: "Work has a new rhythm with Claude Duet"
 
 # Praktischer Hinweis
 
-In der Schweiz lässt sich Duet vorerst nicht nutzen. Nutze die Zeit für eine Denkübung: Welche **drei wiederkehrenden Aufgaben** würdest du ihm übergeben, und bei welchen müsste er **immer nachfragen**? Das schärft dein Urteil für eigene Agenten.
+Du kannst Duet in der Schweiz noch nicht nutzen. Lerne trotzdem von seinem Muster: **Freigabe nach Risiko staffeln**. Notiere für ein eigenes Werkzeug, welche Aktionen es allein tun darf und welche nur nach deinem Ja. Das dauert etwa 15 Minuten.
 
 ---
 
