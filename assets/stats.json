@@ -1,28 +1,8 @@
 {
-  "generated_at": "2026-12-12T21:02:21.054Z",
+  "generated_at": "2026-12-13T20:17:13.272Z",
   "lookback_days": 60,
   "issues": 52,
   "usage_daily": [
-    {
-      "run_date": "2026-10-13",
-      "stage": "deliver",
-      "calls": 8,
-      "input_tokens": 32468,
-      "output_tokens": 6976,
-      "cache_read": 0,
-      "cache_creation": 1049,
-      "usd": 0.206
-    },
-    {
-      "run_date": "2026-10-13",
-      "stage": "score",
-      "calls": 59,
-      "input_tokens": 145511,
-      "output_tokens": 8864,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.0949
-    },
     {
       "run_date": "2026-10-14",
       "stage": "score",
@@ -1112,26 +1092,46 @@
       "cache_read": 622515,
       "cache_creation": 5298,
       "usd": 0.031
+    },
+    {
+      "run_date": "2026-12-13",
+      "stage": "deliver",
+      "calls": 14,
+      "input_tokens": 124530,
+      "output_tokens": 19169,
+      "cache_read": 5076,
+      "cache_creation": 5156,
+      "usd": 0.4547
+    },
+    {
+      "run_date": "2026-12-13",
+      "stage": "score",
+      "calls": 106,
+      "input_tokens": 125784,
+      "output_tokens": 24160,
+      "cache_read": 278145,
+      "cache_creation": 2649,
+      "usd": 0.0139
     }
   ],
   "issue_sources": [
     {
       "quelle": "heise",
-      "articles": 53,
-      "avg_score": 4.13
+      "articles": 50,
+      "avg_score": 4.14
     },
     {
       "quelle": "hackernews",
-      "articles": 26,
+      "articles": 27,
       "avg_score": 4.15
     },
     {
-      "quelle": "simonwillison",
-      "articles": 10,
-      "avg_score": 4.1
+      "quelle": "latentspace",
+      "articles": 12,
+      "avg_score": 4.17
     },
     {
-      "quelle": "latentspace",
+      "quelle": "simonwillison",
       "articles": 10,
       "avg_score": 4.1
     },
@@ -1157,7 +1157,7 @@
     },
     {
       "quelle": "openai",
-      "articles": 2,
+      "articles": 3,
       "avg_score": 4
     },
     {
@@ -1178,23 +1178,30 @@
   ],
   "adapter_health": [
     {
-      "adapter": "huggingface",
-      "runs": 14,
-      "total_fetched": 12989,
+      "adapter": "openai",
+      "runs": 9,
+      "total_fetched": 13073,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
-      "adapter": "openai",
-      "runs": 8,
-      "total_fetched": 11614,
+      "adapter": "huggingface",
+      "runs": 14,
+      "total_fetched": 13007,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "heise",
       "runs": 14,
-      "total_fetched": 502,
+      "total_fetched": 506,
+      "total_truncated": 0,
+      "error_runs": 0
+    },
+    {
+      "adapter": "claudeblog",
+      "runs": 9,
+      "total_fetched": 435,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1202,13 +1209,6 @@
       "adapter": "simonwillison",
       "runs": 14,
       "total_fetched": 420,
-      "total_truncated": 0,
-      "error_runs": 0
-    },
-    {
-      "adapter": "claudeblog",
-      "runs": 8,
-      "total_fetched": 385,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1237,7 +1237,7 @@
       "adapter": "hackernews",
       "runs": 14,
       "total_fetched": 280,
-      "total_truncated": 40,
+      "total_truncated": 41,
       "error_runs": 0
     },
     {
@@ -1263,8 +1263,8 @@
     },
     {
       "adapter": "thedecoder",
-      "runs": 8,
-      "total_fetched": 160,
+      "runs": 9,
+      "total_fetched": 180,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1278,8 +1278,8 @@
     {
       "adapter": "golem",
       "runs": 14,
-      "total_fetched": 109,
-      "total_truncated": 109,
+      "total_fetched": 110,
+      "total_truncated": 110,
       "error_runs": 0
     },
     {
@@ -1292,23 +1292,16 @@
     {
       "adapter": "anthropic",
       "runs": 14,
-      "total_fetched": 74,
+      "total_fetched": 76,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "googleworkspace",
-      "runs": 8,
-      "total_fetched": 37,
+      "runs": 9,
+      "total_fetched": 42,
       "total_truncated": 0,
       "error_runs": 0
-    },
-    {
-      "adapter": "thebatch",
-      "runs": 14,
-      "total_fetched": 15,
-      "total_truncated": 0,
-      "error_runs": 13
     },
     {
       "adapter": "hackernews-show",
@@ -1316,6 +1309,13 @@
       "total_fetched": 6,
       "total_truncated": 6,
       "error_runs": 0
+    },
+    {
+      "adapter": "thebatch",
+      "runs": 14,
+      "total_fetched": 0,
+      "total_truncated": 0,
+      "error_runs": 14
     }
   ],
   "coverage": [

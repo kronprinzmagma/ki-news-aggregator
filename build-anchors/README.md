@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1519 Einträge** · Top-Quellen: heise (574) · hackernews (425) · simonwillison (245) · latentspace (129) · huggingface (39) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · thedecoder (8) · lastweekinai (7) · claudeblog (6) · venturebeat (5) · aheadofai (4) · openai (3) · a16z (1) · thebatch (1)
+**1523 Einträge** · Top-Quellen: heise (574) · hackernews (426) · simonwillison (245) · latentspace (131) · huggingface (39) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · thedecoder (8) · lastweekinai (7) · claudeblog (6) · venturebeat (5) · openai (4) · aheadofai (4) · a16z (1) · thebatch (1)
 
 ## Liste
 
+- **2026-12-13** — [How Mozilla used GPT-6 Cyber to find 146 Firefox bugs](2026-12-13-how-mozilla-used-gpt-6-cyber-to-find-146-firefox-bugs.md) · *openai · Score 4*
+- **2026-12-13** — [[AINews] TRACE Act tracks Open Weights Downloads](2026-12-13-ainews-trace-act-tracks-open-weights-downloads.md) · *latentspace · Score 4*
+- **2026-12-13** — [[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode](2026-12-13-ainews-gpt-6-3-astra-openai-s-11th-birthday-gift-is-smarter-.md) · *latentspace · Score 5*
+- **2026-12-13** — [AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading](2026-12-13-ai-hulud-a-live-malicious-campaign-targeting-ai-agents-is-sp.md) · *hackernews · Score 4*
 - **2026-12-12** — [Work has a new rhythm with Claude Duet](2026-12-12-work-has-a-new-rhythm-with-claude-duet.md) · *claudeblog · Score 5*
 - **2026-12-12** — [How Mozilla used GPT-6 Cyber to find 146 Firefox bugs](2026-12-12-how-mozilla-used-gpt-6-cyber-to-find-146-firefox-bugs.md) · *openai · Score 4*
 - **2026-12-12** — [GPT-6.3 Astra](2026-12-12-gpt-6-3-astra.md) · *simonwillison · Score 5*
