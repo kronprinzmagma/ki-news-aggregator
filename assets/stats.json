@@ -1,18 +1,8 @@
 {
-  "generated_at": "2026-12-13T20:17:13.272Z",
+  "generated_at": "2026-12-14T00:25:41.230Z",
   "lookback_days": 60,
   "issues": 52,
   "usage_daily": [
-    {
-      "run_date": "2026-10-14",
-      "stage": "score",
-      "calls": 41,
-      "input_tokens": 97227,
-      "output_tokens": 5971,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.0635
-    },
     {
       "run_date": "2026-10-15",
       "stage": "deliver",
@@ -1334,6 +1324,22 @@
       "scoring": 1,
       "auswahl": 0,
       "usd": 0.1235
+    },
+    {
+      "kw": 49,
+      "from": "2026-11-30",
+      "to": "2026-12-06",
+      "meldungen": 1,
+      "meldungen_hoch": 1,
+      "ausserhalb_profil": 4,
+      "recall": 100,
+      "recall_hoch": 100,
+      "gelesen": 100,
+      "gelesen_hoch": 100,
+      "quellenluecke": 0,
+      "scoring": 0,
+      "auswahl": 0,
+      "usd": 0.0575
     }
   ]
 }
