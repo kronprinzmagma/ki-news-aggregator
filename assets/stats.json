@@ -1,28 +1,8 @@
 {
-  "generated_at": "2026-12-14T23:17:00.769Z",
+  "generated_at": "2026-12-15T03:29:56.356Z",
   "lookback_days": 60,
   "issues": 53,
   "usage_daily": [
-    {
-      "run_date": "2026-10-15",
-      "stage": "deliver",
-      "calls": 6,
-      "input_tokens": 17518,
-      "output_tokens": 4053,
-      "cache_read": 0,
-      "cache_creation": 1049,
-      "usd": 0.1173
-    },
-    {
-      "run_date": "2026-10-15",
-      "stage": "score",
-      "calls": 34,
-      "input_tokens": 82566,
-      "output_tokens": 5250,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.0544
-    },
     {
       "run_date": "2026-10-16",
       "stage": "deliver",
@@ -1122,6 +1102,26 @@
       "cache_read": 246357,
       "cache_creation": 2649,
       "usd": 0.0123
+    },
+    {
+      "run_date": "2026-12-15",
+      "stage": "deliver",
+      "calls": 11,
+      "input_tokens": 87876,
+      "output_tokens": 16027,
+      "cache_read": 2164,
+      "cache_creation": 5156,
+      "usd": 0.3493
+    },
+    {
+      "run_date": "2026-12-15",
+      "stage": "score",
+      "calls": 75,
+      "input_tokens": 84688,
+      "output_tokens": 16984,
+      "cache_read": 196026,
+      "cache_creation": 2649,
+      "usd": 0.0096
     }
   ],
   "issue_sources": [
@@ -1137,8 +1137,13 @@
     },
     {
       "quelle": "latentspace",
-      "articles": 12,
-      "avg_score": 4.17
+      "articles": 11,
+      "avg_score": 4.18
+    },
+    {
+      "quelle": "thedecoder",
+      "articles": 10,
+      "avg_score": 4.3
     },
     {
       "quelle": "simonwillison",
@@ -1151,19 +1156,14 @@
       "avg_score": 4.22
     },
     {
-      "quelle": "thedecoder",
-      "articles": 8,
-      "avg_score": 4.25
-    },
-    {
       "quelle": "huggingface",
-      "articles": 7,
-      "avg_score": 4.14
+      "articles": 8,
+      "avg_score": 4.13
     },
     {
       "quelle": "claudeblog",
-      "articles": 6,
-      "avg_score": 4.5
+      "articles": 7,
+      "avg_score": 4.43
     },
     {
       "quelle": "openai",
@@ -1189,29 +1189,29 @@
   "adapter_health": [
     {
       "adapter": "openai",
-      "runs": 10,
-      "total_fetched": 14536,
+      "runs": 11,
+      "total_fetched": 16002,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "huggingface",
       "runs": 14,
-      "total_fetched": 13025,
+      "total_fetched": 13041,
+      "total_truncated": 0,
+      "error_runs": 0
+    },
+    {
+      "adapter": "claudeblog",
+      "runs": 11,
+      "total_fetched": 528,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "heise",
       "runs": 14,
-      "total_fetched": 507,
-      "total_truncated": 0,
-      "error_runs": 0
-    },
-    {
-      "adapter": "claudeblog",
-      "runs": 10,
-      "total_fetched": 481,
+      "total_fetched": 506,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1247,7 +1247,7 @@
       "adapter": "hackernews",
       "runs": 14,
       "total_fetched": 280,
-      "total_truncated": 39,
+      "total_truncated": 35,
       "error_runs": 0
     },
     {
@@ -1265,16 +1265,16 @@
       "error_runs": 0
     },
     {
-      "adapter": "yannickilcher",
-      "runs": 14,
-      "total_fetched": 210,
+      "adapter": "thedecoder",
+      "runs": 11,
+      "total_fetched": 220,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
-      "adapter": "thedecoder",
-      "runs": 10,
-      "total_fetched": 200,
+      "adapter": "yannickilcher",
+      "runs": 14,
+      "total_fetched": 210,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1288,8 +1288,8 @@
     {
       "adapter": "golem",
       "runs": 14,
-      "total_fetched": 116,
-      "total_truncated": 116,
+      "total_fetched": 117,
+      "total_truncated": 117,
       "error_runs": 0
     },
     {
@@ -1302,14 +1302,14 @@
     {
       "adapter": "anthropic",
       "runs": 14,
-      "total_fetched": 78,
+      "total_fetched": 79,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "googleworkspace",
-      "runs": 10,
-      "total_fetched": 45,
+      "runs": 11,
+      "total_fetched": 48,
       "total_truncated": 0,
       "error_runs": 0
     },

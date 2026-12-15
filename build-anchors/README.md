@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1528 Einträge** · Top-Quellen: heise (575) · hackernews (429) · simonwillison (245) · latentspace (131) · huggingface (39) · anthropic (26) · golem (20) · interconnects (16) · theverge (10) · thedecoder (8) · lastweekinai (7) · claudeblog (6) · openai (5) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
+**1532 Einträge** · Top-Quellen: heise (575) · hackernews (429) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (26) · golem (20) · interconnects (16) · thedecoder (10) · theverge (10) · claudeblog (7) · lastweekinai (7) · openai (5) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
 
 ## Liste
 
+- **2026-12-15** — [Programmatic Inference: Compiling Requests into Self-Verifying Programs](2026-12-15-programmatic-inference-compiling-requests-into-self-verifyin.md) · *huggingface · Score 4*
+- **2026-12-15** — [OpenAI startet Skydive: ChatGPT steuert den Computer jetzt per Live-Videostream](2026-12-15-openai-startet-skydive-chatgpt-steuert-den-computer-jetzt-pe.md) · *thedecoder · Score 5*
+- **2026-12-15** — [Neues Deepseek-Modell V4.1-Flash-1214 kommt mit schnelleren Agenten und ausgebauter Computersteuerung](2026-12-15-neues-deepseek-modell-v4-1-flash-1214-kommt-mit-schnelleren-.md) · *thedecoder · Score 4*
+- **2026-12-15** — [Don't let infrastructure slow down your agent build](2026-12-15-don-t-let-infrastructure-slow-down-your-agent-build.md) · *claudeblog · Score 4*
 - **2026-12-14** — [Skydive](2026-12-14-skydive.md) · *hackernews · Score 5*
 - **2026-12-14** — [Introducing GPT‑6.3 Astra](2026-12-14-introducing-gpt-6-3-astra.md) · *openai · Score 5*
 - **2026-12-14** — [I got hacked and now treat local security with more care](2026-12-14-i-got-hacked-and-now-treat-local-security-with-more-care.md) · *hackernews · Score 4*
