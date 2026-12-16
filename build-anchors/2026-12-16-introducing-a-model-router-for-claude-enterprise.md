@@ -8,7 +8,7 @@ article_title: "Introducing a model router for Claude Enterprise"
 
 # Praktischer Hinweis
 
-Prüfe bei deinen eigenen Werkzeugen, welche Schritte wirklich ein grosses Modell brauchen. **Sortiere deine fünf häufigsten Aufgaben** in einfach, alltäglich und anspruchsvoll, und vergleiche die Ergebnisse kurz in Claude mit einem kleineren und einem grösseren Modell.
+Eigene Idee, nicht aus der Quelle: **Teste dieselben drei, vier typischen Aufgaben** (Zusammenfassen, Entwurf, Analyse) in Claude mit einem kleinen und einem grossen Modell. Notiere, wo der Unterschied wirklich zählt. So siehst du, wo sich ein stärkeres Modell für dich lohnt.
 
 ---
 

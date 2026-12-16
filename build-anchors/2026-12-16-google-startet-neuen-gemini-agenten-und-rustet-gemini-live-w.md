@@ -8,7 +8,7 @@ article_title: "Google startet neuen Gemini-Agenten und rüstet Gemini Live welt
 
 # Praktischer Hinweis
 
-Prüfe bei deinen eigenen Werkzeugen, welche Schritte ein Agent **nie ohne Bestätigung** ausführen darf. Notiere in 15 Minuten drei Aktionen, die Geld, Nachrichten oder Daten betreffen, und lege für jede fest, wo du freigibst.
+Skizziere für ein eigenes Werkzeug, welche Schritte der Agent allein erledigen darf und welche eine Bestätigung brauchen. Googles Aufteilung (Vorbereiten frei, **Senden und Kaufen nur mit Freigabe**) ist eine brauchbare Vorlage. Zehn Minuten Notizen genügen.
 
 ---
 
