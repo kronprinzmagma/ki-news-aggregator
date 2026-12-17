@@ -1,18 +1,8 @@
 {
-  "generated_at": "2026-12-16T16:21:27.011Z",
+  "generated_at": "2026-12-17T11:55:49.326Z",
   "lookback_days": 60,
-  "issues": 53,
+  "issues": 54,
   "usage_daily": [
-    {
-      "run_date": "2026-10-17",
-      "stage": "score",
-      "calls": 27,
-      "input_tokens": 66053,
-      "output_tokens": 4324,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.0438
-    },
     {
       "run_date": "2026-10-18",
       "stage": "score",
@@ -1122,6 +1112,26 @@
       "cache_read": 561588,
       "cache_creation": 5298,
       "usd": 0.0277
+    },
+    {
+      "run_date": "2026-12-17",
+      "stage": "deliver",
+      "calls": 14,
+      "input_tokens": 132982,
+      "output_tokens": 18861,
+      "cache_read": 7320,
+      "cache_creation": 2912,
+      "usd": 0.4633
+    },
+    {
+      "run_date": "2026-12-17",
+      "stage": "score",
+      "calls": 135,
+      "input_tokens": 154159,
+      "output_tokens": 32662,
+      "cache_read": 354966,
+      "cache_creation": 2649,
+      "usd": 0.0178
     }
   ],
   "issue_sources": [
@@ -1132,8 +1142,8 @@
     },
     {
       "quelle": "hackernews",
-      "articles": 29,
-      "avg_score": 4.17
+      "articles": 31,
+      "avg_score": 4.19
     },
     {
       "quelle": "thedecoder",
@@ -1167,8 +1177,8 @@
     },
     {
       "quelle": "openai",
-      "articles": 4,
-      "avg_score": 4.25
+      "articles": 5,
+      "avg_score": 4.2
     },
     {
       "quelle": "thebatch",
@@ -1184,22 +1194,22 @@
   "adapter_health": [
     {
       "adapter": "openai",
-      "runs": 12,
-      "total_fetched": 17473,
+      "runs": 13,
+      "total_fetched": 18946,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "huggingface",
       "runs": 14,
-      "total_fetched": 13060,
+      "total_fetched": 13076,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "claudeblog",
-      "runs": 12,
-      "total_fetched": 578,
+      "runs": 13,
+      "total_fetched": 628,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1242,7 +1252,7 @@
       "adapter": "hackernews",
       "runs": 14,
       "total_fetched": 280,
-      "total_truncated": 40,
+      "total_truncated": 38,
       "error_runs": 0
     },
     {
@@ -1261,8 +1271,8 @@
     },
     {
       "adapter": "thedecoder",
-      "runs": 12,
-      "total_fetched": 240,
+      "runs": 13,
+      "total_fetched": 260,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1283,8 +1293,8 @@
     {
       "adapter": "golem",
       "runs": 14,
-      "total_fetched": 115,
-      "total_truncated": 115,
+      "total_fetched": 110,
+      "total_truncated": 110,
       "error_runs": 0
     },
     {
@@ -1297,14 +1307,14 @@
     {
       "adapter": "anthropic",
       "runs": 14,
-      "total_fetched": 69,
+      "total_fetched": 59,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "googleworkspace",
-      "runs": 12,
-      "total_fetched": 52,
+      "runs": 13,
+      "total_fetched": 58,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1317,9 +1327,9 @@
     },
     {
       "adapter": "hackernews-show",
-      "runs": 3,
-      "total_fetched": 5,
-      "total_truncated": 5,
+      "runs": 2,
+      "total_fetched": 4,
+      "total_truncated": 4,
       "error_runs": 0
     }
   ],
