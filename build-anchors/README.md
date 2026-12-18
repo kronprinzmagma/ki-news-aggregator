@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1541 Einträge** · Top-Quellen: heise (576) · hackernews (431) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (26) · golem (20) · interconnects (16) · thedecoder (13) · theverge (10) · claudeblog (8) · openai (7) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
+**1545 Einträge** · Top-Quellen: heise (577) · hackernews (432) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (26) · golem (20) · interconnects (16) · thedecoder (13) · claudeblog (10) · theverge (10) · openai (7) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
 
 ## Liste
 
+- **2026-12-18** — [Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers](2026-12-18-offer-zero-data-retention-with-enterprise-frontier-safeguard.md) · *claudeblog · Score 4*
+- **2026-12-18** — [Lies, Damned Lies, and AI Benchmarks](2026-12-18-lies-damned-lies-and-ai-benchmarks.md) · *hackernews · Score 4*
+- **2026-12-18** — [How to evaluate new models: four best practices from six teams](2026-12-18-how-to-evaluate-new-models-four-best-practices-from-six-team.md) · *claudeblog · Score 4*
+- **2026-12-18** — [Google stellt Dialog-KI mit Vollduplex-Fähigkeit vor](2026-12-18-google-stellt-dialog-ki-mit-vollduplex-fahigkeit-vor.md) · *heise · Score 5*
 - **2026-12-17** — [Muse Ember 1.1](2026-12-17-muse-ember-1-1.md) · *hackernews · Score 4*
 - **2026-12-17** — [How Meesho lets AI clear low-risk pull requests](2026-12-17-how-meesho-lets-ai-clear-low-risk-pull-requests.md) · *openai · Score 4*
 - **2026-12-17** — [Gemini Live 1 and Gemini Live Duplex 1](2026-12-17-gemini-live-1-and-gemini-live-duplex-1.md) · *hackernews · Score 5*
