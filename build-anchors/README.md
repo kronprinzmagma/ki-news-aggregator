@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1545 Einträge** · Top-Quellen: heise (577) · hackernews (432) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (26) · golem (20) · interconnects (16) · thedecoder (13) · claudeblog (10) · theverge (10) · openai (7) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
+**1549 Einträge** · Top-Quellen: heise (577) · hackernews (433) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (14) · claudeblog (10) · theverge (10) · openai (8) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
 
 ## Liste
 
+- **2026-12-19** — [PSI Bench: Persönliche KI-Agenten scheitern im Alltag an sozialem Gespür und Ehrlichkeit](2026-12-19-psi-bench-personliche-ki-agenten-scheitern-im-alltag-an-sozi.md) · *thedecoder · Score 4*
+- **2026-12-19** — [How we built Intelligent UI in ChatGPT](2026-12-19-how-we-built-intelligent-ui-in-chatgpt.md) · *openai · Score 5*
+- **2026-12-19** — [Gemini Helium](2026-12-19-gemini-helium.md) · *hackernews · Score 5*
+- **2026-12-19** — [Expanding our safeguards on AI research](2026-12-19-expanding-our-safeguards-on-ai-research.md) · *anthropic · Score 5*
 - **2026-12-18** — [Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers](2026-12-18-offer-zero-data-retention-with-enterprise-frontier-safeguard.md) · *claudeblog · Score 4*
 - **2026-12-18** — [Lies, Damned Lies, and AI Benchmarks](2026-12-18-lies-damned-lies-and-ai-benchmarks.md) · *hackernews · Score 4*
 - **2026-12-18** — [How to evaluate new models: four best practices from six teams](2026-12-18-how-to-evaluate-new-models-four-best-practices-from-six-team.md) · *claudeblog · Score 4*
