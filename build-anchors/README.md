@@ -2,10 +2,13 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1549 Einträge** · Top-Quellen: heise (577) · hackernews (433) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (14) · claudeblog (10) · theverge (10) · openai (8) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · a16z (1) · thebatch (1)
+**1552 Einträge** · Top-Quellen: heise (578) · hackernews (433) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (14) · claudeblog (10) · theverge (10) · openai (9) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · a16z (1)
 
 ## Liste
 
+- **2026-12-20** — [Introducing GPT-Live-1.2 with full-duplex video](2026-12-20-introducing-gpt-live-1-2-with-full-duplex-video.md) · *openai · Score 5*
+- **2026-12-20** — [Google Drops the Awkward Silence: Gemini Live 4 and Live Translate 4 respond more quickly than competitors](2026-12-20-google-drops-the-awkward-silence-gemini-live-4-and-live-tran.md) · *thebatch · Score 5*
+- **2026-12-20** — [Gemini Helium: Google präsentiert die nächste KI](2026-12-20-gemini-helium-google-prasentiert-die-nachste-ki.md) · *heise · Score 5*
 - **2026-12-19** — [PSI Bench: Persönliche KI-Agenten scheitern im Alltag an sozialem Gespür und Ehrlichkeit](2026-12-19-psi-bench-personliche-ki-agenten-scheitern-im-alltag-an-sozi.md) · *thedecoder · Score 4*
 - **2026-12-19** — [How we built Intelligent UI in ChatGPT](2026-12-19-how-we-built-intelligent-ui-in-chatgpt.md) · *openai · Score 5*
 - **2026-12-19** — [Gemini Helium](2026-12-19-gemini-helium.md) · *hackernews · Score 5*
