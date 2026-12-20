@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T11:05:47.235Z",
+  "generated_at": "2026-12-20T15:00:24.195Z",
   "lookback_days": 60,
   "issues": 55,
   "usage_daily": [
@@ -1380,6 +1380,22 @@
       "scoring": 0,
       "auswahl": 0,
       "usd": 0.0575
+    },
+    {
+      "kw": 50,
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "meldungen": 3,
+      "meldungen_hoch": 3,
+      "ausserhalb_profil": 2,
+      "recall": 100,
+      "recall_hoch": 100,
+      "gelesen": 100,
+      "gelesen_hoch": 100,
+      "quellenluecke": 0,
+      "scoring": 0,
+      "auswahl": 0,
+      "usd": 0.0403
     }
   ]
 }
