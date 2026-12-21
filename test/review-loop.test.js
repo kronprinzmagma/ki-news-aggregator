@@ -80,6 +80,34 @@ test('fehlgeschlagene Überarbeitung schliesst nur diesen Artikel aus', async ()
   assert.equal(r.rewrites, 0);
 });
 
+test('Netzfehler beim Überarbeiten: ausgeschlossen, aber als technisch markiert', async () => {
+  const r = await setup(['a', 'b'], [{ a: good, b: weak }], { rewrite: async () => { throw new Error('fetch failed'); } }).run();
+  assert.deepEqual(r.items.map(i => i.article.titel), ['a']);
+  assert.equal(r.excluded.length, 1);
+  assert.match(r.excluded[0].reason, /Rewrite fehlgeschlagen: fetch failed/);
+  assert.equal(r.excluded[0].technisch, true);
+});
+
+test('Inhaltsfehler beim Überarbeiten (Tokenlimit, refusal) sperren weiter', async () => {
+  for (const msg of ['rewrite: Claude-Antwort am Tokenlimit abgeschnitten', 'rewrite: Claude hat die Anfrage abgelehnt (refusal)']) {
+    const r = await setup(['a', 'b'], [{ a: good, b: weak }], { rewrite: async () => { throw new Error(msg); } }).run();
+    assert.equal(r.excluded[0].technisch, undefined, msg);
+  }
+});
+
+test('Timeout und Server-Fehler nach Retries gelten als technisch', async () => {
+  for (const msg of ['Claude API Timeout nach 120s', 'Claude API Fehler: HTTP 529 – maximale Retries erreicht']) {
+    const r = await setup(['a', 'b'], [{ a: good, b: weak }], { rewrite: async () => { throw new Error(msg); } }).run();
+    assert.equal(r.excluded[0].technisch, true, msg);
+  }
+});
+
+test('Formfehler beim Überarbeiten bleibt ein Ausschluss ohne technisch-Marke', async () => {
+  const r = await setup(['a', 'b'], [{ a: good, b: weak }], { rewrite: async () => null }).run();
+  assert.equal(r.excluded[0].reason, 'Rewrite fehlgeschlagen: Rewrite ohne Drei-Block-Format');
+  assert.equal(r.excluded[0].technisch, undefined);
+});
+
 test('reiner Formfehler: Hinweis verlangt unveränderten Inhalt', async () => {
   const s = setup(['a'], [{ a: good }, { a: good }], { texts: [writeup('wort '.repeat(310))] });
   const r = await s.run();
