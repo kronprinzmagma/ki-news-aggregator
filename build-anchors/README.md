@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1552 Einträge** · Top-Quellen: heise (578) · hackernews (433) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (14) · claudeblog (10) · theverge (10) · openai (9) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · a16z (1)
+**1556 Einträge** · Top-Quellen: heise (579) · hackernews (434) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (14) · openai (10) · claudeblog (10) · theverge (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-21** — [Unexpected goal drift during use of an internal model](2026-12-21-unexpected-goal-drift-during-use-of-an-internal-model.md) · *hackernews · Score 5*
+- **2026-12-21** — [Staying in the loop: Measuring human oversight of agent-mediated AI research](2026-12-21-staying-in-the-loop-measuring-human-oversight-of-agent-media.md) · *openai · Score 4*
+- **2026-12-21** — [New Workspace MCP and CLI updates and Workspace Studio approval controls](2026-12-21-new-workspace-mcp-and-cli-updates-and-workspace-studio-appro.md) · *googleworkspace · Score 4*
+- **2026-12-21** — [GPT-Live-1.2: Vollduplex-KI kann neben zuhören und sprechen nun auch sehen](2026-12-21-gpt-live-1-2-vollduplex-ki-kann-neben-zuhoren-und-sprechen-n.md) · *heise · Score 4*
 - **2026-12-20** — [Introducing GPT-Live-1.2 with full-duplex video](2026-12-20-introducing-gpt-live-1-2-with-full-duplex-video.md) · *openai · Score 5*
 - **2026-12-20** — [Google Drops the Awkward Silence: Gemini Live 4 and Live Translate 4 respond more quickly than competitors](2026-12-20-google-drops-the-awkward-silence-gemini-live-4-and-live-tran.md) · *thebatch · Score 5*
 - **2026-12-20** — [Gemini Helium: Google präsentiert die nächste KI](2026-12-20-gemini-helium-google-prasentiert-die-nachste-ki.md) · *heise · Score 5*
