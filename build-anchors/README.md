@@ -2,10 +2,13 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1556 Einträge** · Top-Quellen: heise (579) · hackernews (434) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (14) · openai (10) · claudeblog (10) · theverge (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1559 Einträge** · Top-Quellen: heise (580) · hackernews (434) · simonwillison (245) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (15) · theverge (11) · openai (10) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-22** — [Meta Muse Glimmer 1.5: Neues offenes KI-Modell für Coding](2026-12-22-meta-muse-glimmer-1-5-neues-offenes-ki-modell-fur-coding.md) · *heise · Score 4*
+- **2026-12-22** — [Anthropics Prompting-Tipps für Opus 5.6 setzen auf klare Ziele und offene Lösungswege](2026-12-22-anthropics-prompting-tipps-fur-opus-5-6-setzen-auf-klare-zie.md) · *thedecoder · Score 5*
+- **2026-12-22** — [Anthropic debuts new models with controversial restrictions on AI research](2026-12-22-anthropic-debuts-new-models-with-controversial-restrictions-.md) · *theverge · Score 5*
 - **2026-12-21** — [Unexpected goal drift during use of an internal model](2026-12-21-unexpected-goal-drift-during-use-of-an-internal-model.md) · *hackernews · Score 5*
 - **2026-12-21** — [Staying in the loop: Measuring human oversight of agent-mediated AI research](2026-12-21-staying-in-the-loop-measuring-human-oversight-of-agent-media.md) · *openai · Score 4*
 - **2026-12-21** — [New Workspace MCP and CLI updates and Workspace Studio approval controls](2026-12-21-new-workspace-mcp-and-cli-updates-and-workspace-studio-appro.md) · *googleworkspace · Score 4*
