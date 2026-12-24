@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1562 Einträge** · Top-Quellen: heise (581) · hackernews (434) · simonwillison (246) · latentspace (131) · huggingface (40) · anthropic (27) · golem (20) · interconnects (16) · thedecoder (15) · theverge (12) · openai (10) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1566 Einträge** · Top-Quellen: heise (582) · hackernews (434) · simonwillison (246) · latentspace (132) · huggingface (40) · anthropic (27) · golem (20) · thedecoder (16) · interconnects (16) · theverge (13) · openai (10) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-24** — [OpenAI Best Practices for Persistent Mode, Skydive and Dots](2026-12-24-openai-best-practices-for-persistent-mode-skydive-and-dots.md) · *latentspace · Score 4*
+- **2026-12-24** — [Claude Opus 5.6 schlägt Fable 5.2 in Benchmarks zum halben Tokenpreis](2026-12-24-claude-opus-5-6-schlagt-fable-5-2-in-benchmarks-zum-halben-t.md) · *heise · Score 5*
+- **2026-12-24** — [Claude is refusing to do a ton of math now](2026-12-24-claude-is-refusing-to-do-a-ton-of-math-now.md) · *theverge · Score 5*
+- **2026-12-24** — [100 Prozent KI-Code: Claude-Code-Erfinder Boris Cherny sieht die \"Software-Singularität\" erreicht](2026-12-24-100-prozent-ki-code-claude-code-erfinder-boris-cherny-sieht-.md) · *thedecoder · Score 4*
 - **2026-12-23** — [Quoting Boris Cherny](2026-12-23-quoting-boris-cherny.md) · *simonwillison · Score 4*
 - **2026-12-23** — [GPT-Ada: OpenAI macht Spitzen-KI zum exklusiven Geschäft](2026-12-23-gpt-ada-openai-macht-spitzen-ki-zum-exklusiven-geschaft.md) · *heise · Score 5*
 - **2026-12-23** — [Google admits AI search is making ‘far fewer people’ visit websites](2026-12-23-google-admits-ai-search-is-making-far-fewer-people-visit-web.md) · *theverge · Score 4*
