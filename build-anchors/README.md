@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1566 Einträge** · Top-Quellen: heise (582) · hackernews (434) · simonwillison (246) · latentspace (132) · huggingface (40) · anthropic (27) · golem (20) · thedecoder (16) · interconnects (16) · theverge (13) · openai (10) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1570 Einträge** · Top-Quellen: heise (583) · hackernews (434) · simonwillison (246) · latentspace (134) · huggingface (40) · anthropic (27) · golem (20) · thedecoder (16) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-25** — [The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](2026-12-25-the-new-chatgpt-for-financial-services-gets-smarter-with-gpt.md) · *openai · Score 4*
+- **2026-12-25** — [Klage gescheitert: KI-Assistenten dürfen keine Behördenanträge stellen](2026-12-25-klage-gescheitert-ki-assistenten-durfen-keine-behordenantrag.md) · *heise · Score 4*
+- **2026-12-25** — [[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy](2026-12-25-ainews-claude-opus-5-6-and-sonnet-5-6-deliver-sota-llm-and-1.md) · *latentspace · Score 5*
+- **2026-12-25** — [[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines](2026-12-25-ainews-agent-oversight-at-openai-eim-1-anthropic-and-thinkin.md) · *latentspace · Score 4*
 - **2026-12-24** — [OpenAI Best Practices for Persistent Mode, Skydive and Dots](2026-12-24-openai-best-practices-for-persistent-mode-skydive-and-dots.md) · *latentspace · Score 4*
 - **2026-12-24** — [Claude Opus 5.6 schlägt Fable 5.2 in Benchmarks zum halben Tokenpreis](2026-12-24-claude-opus-5-6-schlagt-fable-5-2-in-benchmarks-zum-halben-t.md) · *heise · Score 5*
 - **2026-12-24** — [Claude is refusing to do a ton of math now](2026-12-24-claude-is-refusing-to-do-a-ton-of-math-now.md) · *theverge · Score 5*

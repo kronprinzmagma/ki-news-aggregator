@@ -1,28 +1,8 @@
 {
-  "generated_at": "2026-12-24T12:52:31.307Z",
+  "generated_at": "2026-12-25T12:34:00.517Z",
   "lookback_days": 60,
   "issues": 55,
   "usage_daily": [
-    {
-      "run_date": "2026-10-25",
-      "stage": "deliver",
-      "calls": 10,
-      "input_tokens": 41398,
-      "output_tokens": 8631,
-      "cache_read": 1049,
-      "cache_creation": 1049,
-      "usd": 0.2579
-    },
-    {
-      "run_date": "2026-10-25",
-      "stage": "score",
-      "calls": 51,
-      "input_tokens": 125664,
-      "output_tokens": 7979,
-      "cache_read": 0,
-      "cache_creation": 0,
-      "usd": 0.0828
-    },
     {
       "run_date": "2026-10-26",
       "stage": "deliver",
@@ -1142,12 +1122,32 @@
       "cache_read": 254304,
       "cache_creation": 2649,
       "usd": 0.0129
+    },
+    {
+      "run_date": "2026-12-25",
+      "stage": "deliver",
+      "calls": 14,
+      "input_tokens": 105404,
+      "output_tokens": 20443,
+      "cache_read": 5076,
+      "cache_creation": 5156,
+      "usd": 0.4291
+    },
+    {
+      "run_date": "2026-12-25",
+      "stage": "score",
+      "calls": 78,
+      "input_tokens": 90327,
+      "output_tokens": 17727,
+      "cache_read": 198675,
+      "cache_creation": 7947,
+      "usd": 0.0104
     }
   ],
   "issue_sources": [
     {
       "quelle": "heise",
-      "articles": 51,
+      "articles": 50,
       "avg_score": 4.18
     },
     {
@@ -1161,6 +1161,11 @@
       "avg_score": 4.38
     },
     {
+      "quelle": "latentspace",
+      "articles": 13,
+      "avg_score": 4.23
+    },
+    {
       "quelle": "theverge",
       "articles": 12,
       "avg_score": 4.33
@@ -1171,19 +1176,14 @@
       "avg_score": 4.09
     },
     {
-      "quelle": "latentspace",
-      "articles": 11,
-      "avg_score": 4.18
-    },
-    {
       "quelle": "claudeblog",
       "articles": 10,
       "avg_score": 4.4
     },
     {
       "quelle": "openai",
-      "articles": 8,
-      "avg_score": 4.38
+      "articles": 9,
+      "avg_score": 4.33
     },
     {
       "quelle": "huggingface",
@@ -1215,28 +1215,28 @@
     {
       "adapter": "openai",
       "runs": 14,
-      "total_fetched": 20636,
+      "total_fetched": 20669,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "huggingface",
       "runs": 14,
-      "total_fetched": 8111,
+      "total_fetched": 7274,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "claudeblog",
       "runs": 14,
-      "total_fetched": 690,
+      "total_fetched": 693,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "heise",
       "runs": 14,
-      "total_fetched": 482,
+      "total_fetched": 481,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1313,21 +1313,21 @@
     {
       "adapter": "golem",
       "runs": 14,
-      "total_fetched": 127,
-      "total_truncated": 127,
+      "total_fetched": 132,
+      "total_truncated": 132,
       "error_runs": 0
     },
     {
       "adapter": "googleworkspace",
       "runs": 14,
-      "total_fetched": 84,
+      "total_fetched": 87,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "a16z",
       "runs": 14,
-      "total_fetched": 76,
+      "total_fetched": 75,
       "total_truncated": 0,
       "error_runs": 0
     },
@@ -1341,15 +1341,15 @@
     {
       "adapter": "anthropic",
       "runs": 14,
-      "total_fetched": 40,
+      "total_fetched": 39,
       "total_truncated": 0,
       "error_runs": 0
     },
     {
       "adapter": "hackernews-show",
-      "runs": 6,
-      "total_fetched": 11,
-      "total_truncated": 11,
+      "runs": 7,
+      "total_fetched": 12,
+      "total_truncated": 12,
       "error_runs": 0
     }
   ],
