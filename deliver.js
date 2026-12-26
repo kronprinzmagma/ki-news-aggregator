@@ -612,8 +612,9 @@ async function main() {
   if (loop.reviewInitial) runSummary.review_initial = loop.reviewInitial;
   runSummary.deliver.quality_excluded = loop.excluded;
   // Auch bei einem Review-Abbruch (loop.error) merken, was bis dahin klar
-  // ausgeschlossen war; ein Rerun am selben Tag ersetzt die Liste.
-  recordQualityRejections({ run_date: date, items: loop.excluded });
+  // ausgeschlossen war; ein Rerun am selben Tag ersetzt die Liste. Technische
+  // Fehler (technisch: true) sind kein Urteil und sperren den Artikel nicht.
+  recordQualityRejections({ run_date: date, items: loop.excluded.filter(e => !e.technisch) });
   runSummary.deliver.rewrites = loop.rewrites;
   runSummary.deliver.rewrite_log = loop.rewriteLog;
   if (loop.error) {
