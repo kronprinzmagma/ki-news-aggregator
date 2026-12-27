@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T15:00:23.445Z",
+  "updated_at": "2026-12-27T15:49:38.359Z",
   "history": [
     {
       "kw": 48,
@@ -48,6 +48,22 @@
       "scoring": 0,
       "auswahl": 0,
       "usd": 0.0403
+    },
+    {
+      "kw": 51,
+      "from": "2026-12-14",
+      "to": "2026-12-20",
+      "meldungen": 5,
+      "meldungen_hoch": 5,
+      "ausserhalb_profil": 3,
+      "recall": 60,
+      "recall_hoch": 60,
+      "gelesen": 100,
+      "gelesen_hoch": 100,
+      "quellenluecke": 0,
+      "scoring": 0,
+      "auswahl": 2,
+      "usd": 0.0612
     }
   ]
 }
