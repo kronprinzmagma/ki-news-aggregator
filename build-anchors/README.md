@@ -2,10 +2,11 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1572 Einträge** · Top-Quellen: heise (583) · hackernews (434) · simonwillison (246) · latentspace (134) · huggingface (40) · anthropic (27) · golem (20) · thedecoder (18) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1573 Einträge** · Top-Quellen: heise (583) · hackernews (434) · simonwillison (247) · latentspace (134) · huggingface (40) · anthropic (27) · golem (20) · thedecoder (18) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-27** — [Quoting Sholto Douglas, Anthropic](2026-12-27-quoting-sholto-douglas-anthropic.md) · *simonwillison · Score 4*
 - **2026-12-26** — [Zu viel Regel-Eifer: Opus 5.6 löscht stillschweigend Forschungsdaten](2026-12-26-zu-viel-regel-eifer-opus-5-6-loscht-stillschweigend-forschun.md) · *thedecoder · Score 5*
 - **2026-12-26** — [Studie warnt: Diskutiert eure Gesundheitsprobleme nicht zu hartnäckig mit ChatGPT und Co.](2026-12-26-studie-warnt-diskutiert-eure-gesundheitsprobleme-nicht-zu-ha.md) · *thedecoder · Score 4*
 - **2026-12-25** — [The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra](2026-12-25-the-new-chatgpt-for-financial-services-gets-smarter-with-gpt.md) · *openai · Score 4*
