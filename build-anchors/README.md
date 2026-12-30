@@ -2,10 +2,13 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1575 Einträge** · Top-Quellen: heise (584) · hackernews (434) · simonwillison (247) · latentspace (134) · huggingface (40) · anthropic (27) · golem (20) · thedecoder (19) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1578 Einträge** · Top-Quellen: heise (585) · hackernews (434) · simonwillison (247) · latentspace (134) · huggingface (40) · anthropic (27) · thedecoder (21) · golem (20) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-30** — [iOS, iPadOS, Android: Claude baut Home Screen Widgets](2026-12-30-ios-ipados-android-claude-baut-home-screen-widgets.md) · *heise · Score 4*
+- **2026-12-30** — [Codex Cloud: OpenAI bringt interaktive Live-Vorschau für iPhone- und iPad-Apps in den Browser](2026-12-30-codex-cloud-openai-bringt-interaktive-live-vorschau-fur-ipho.md) · *thedecoder · Score 4*
+- **2026-12-30** — [Claude Opus 5.6: Anthropic schränkt Zero Data Retention für Firmenkunden ein](2026-12-30-claude-opus-5-6-anthropic-schrankt-zero-data-retention-fur-f.md) · *thedecoder · Score 5*
 - **2026-12-29** — [Unbefugter Zugriff auf Mistral-Sandboxes: API-Schlüssel in Gefahr](2026-12-29-unbefugter-zugriff-auf-mistral-sandboxes-api-schlussel-in-ge.md) · *heise · Score 4*
 - **2026-12-29** — [Neuer Benchmark zeigt, dass genaue Prompts fürs KI-Coding weiter wichtig sind](2026-12-29-neuer-benchmark-zeigt-dass-genaue-prompts-furs-ki-coding-wei.md) · *thedecoder · Score 4*
 - **2026-12-27** — [Quoting Sholto Douglas, Anthropic](2026-12-27-quoting-sholto-douglas-anthropic.md) · *simonwillison · Score 4*
