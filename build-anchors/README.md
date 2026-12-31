@@ -2,10 +2,13 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1578 Einträge** · Top-Quellen: heise (585) · hackernews (434) · simonwillison (247) · latentspace (134) · huggingface (40) · anthropic (27) · thedecoder (21) · golem (20) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · venturebeat (5) · aheadofai (4) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1581 Einträge** · Top-Quellen: heise (585) · hackernews (436) · simonwillison (247) · latentspace (134) · huggingface (40) · anthropic (27) · thedecoder (21) · golem (20) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · aheadofai (5) · venturebeat (5) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2026-12-31** — [The State of LLMs 2026: What Changed, What Worked, and What’s Next](2026-12-31-the-state-of-llms-2026-what-changed-what-worked-and-what-s-n.md) · *aheadofai · Score 4*
+- **2026-12-31** — [Performance Prompts](2026-12-31-performance-prompts.md) · *hackernews · Score 4*
+- **2026-12-31** — [2027 inflation comes early: Gemini Flash API prices double Jan 1](2026-12-31-2027-inflation-comes-early-gemini-flash-api-prices-double-ja.md) · *hackernews · Score 4*
 - **2026-12-30** — [iOS, iPadOS, Android: Claude baut Home Screen Widgets](2026-12-30-ios-ipados-android-claude-baut-home-screen-widgets.md) · *heise · Score 4*
 - **2026-12-30** — [Codex Cloud: OpenAI bringt interaktive Live-Vorschau für iPhone- und iPad-Apps in den Browser](2026-12-30-codex-cloud-openai-bringt-interaktive-live-vorschau-fur-ipho.md) · *thedecoder · Score 4*
 - **2026-12-30** — [Claude Opus 5.6: Anthropic schränkt Zero Data Retention für Firmenkunden ein](2026-12-30-claude-opus-5-6-anthropic-schrankt-zero-data-retention-fur-f.md) · *thedecoder · Score 5*
