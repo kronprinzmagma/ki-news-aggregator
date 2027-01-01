@@ -2,10 +2,14 @@
 
 Praktische Hinweise und ältere Projektideen, die aus den täglichen [KI-News-Briefings](https://github.com/kronprinzmagma/ki-news-aggregator/issues?q=is%3Aissue+%22KI+Daily%22) extrahiert wurden. Aktuelle Hinweise helfen bei Nutzung und Entscheidungen ohne Entwickler-Setup; ältere Einträge können umfangreichere Bauvorschläge enthalten.
 
-**1581 Einträge** · Top-Quellen: heise (585) · hackernews (436) · simonwillison (247) · latentspace (134) · huggingface (40) · anthropic (27) · thedecoder (21) · golem (20) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · aheadofai (5) · venturebeat (5) · thebatch (2) · googleworkspace (1) · a16z (1)
+**1585 Einträge** · Top-Quellen: heise (586) · hackernews (436) · simonwillison (247) · latentspace (135) · huggingface (41) · anthropic (27) · thedecoder (22) · golem (20) · interconnects (16) · theverge (13) · openai (11) · claudeblog (10) · lastweekinai (7) · aheadofai (5) · venturebeat (5) · thebatch (2) · googleworkspace (1) · a16z (1)
 
 ## Liste
 
+- **2027-01-01** — [Datenschutz-Schalter ohne Wirkung: OpenAIs Desktop-App lud lokale Code-Dateien im Hintergrund hoch](2027-01-01-datenschutz-schalter-ohne-wirkung-openais-desktop-app-lud-lo.md) · *thedecoder · Score 5*
+- **2027-01-01** — [Claude: Anthropic schickte Chattitel jahrelang an Betrugsschutzdienst Sift](2027-01-01-claude-anthropic-schickte-chattitel-jahrelang-an-betrugsschu.md) · *heise · Score 4*
+- **2027-01-01** — [[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research](2027-01-01-ainews-grok-5-beats-neon-puts-spacexsi-back-on-the-frontier-.md) · *latentspace · Score 4*
+- **2027-01-01** — [Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data](2027-01-01-agentic-resource-discovery-1-0-and-banyan-connecting-agents-.md) · *huggingface · Score 4*
 - **2026-12-31** — [The State of LLMs 2026: What Changed, What Worked, and What’s Next](2026-12-31-the-state-of-llms-2026-what-changed-what-worked-and-what-s-n.md) · *aheadofai · Score 4*
 - **2026-12-31** — [Performance Prompts](2026-12-31-performance-prompts.md) · *hackernews · Score 4*
 - **2026-12-31** — [2027 inflation comes early: Gemini Flash API prices double Jan 1](2026-12-31-2027-inflation-comes-early-gemini-flash-api-prices-double-ja.md) · *hackernews · Score 4*
