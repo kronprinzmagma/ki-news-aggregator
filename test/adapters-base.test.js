@@ -59,6 +59,28 @@ test('parseAtom: <entry xml:lang> wird erkannt, rel="self" vor rel="alternate" g
   assert.equal(articles[0].url, 'https://example.com/artikel');
 });
 
+test('parseRss: ungueltige numerische Entity kippt nicht die ganze Quelle', () => {
+  const xml = `<rss><channel>
+    <item><title>A &#99999999; B</title><link>https://example.com/a</link><description>Text &#x110000; Ende</description></item>
+    <item><title>Gut</title><link>https://example.com/b</link></item>
+  </channel></rss>`;
+  const articles = parseRss(xml, 'q');
+  assert.equal(articles.length, 2);
+  assert.equal(articles[0].rohtext, 'Text � Ende');
+  assert.equal(articles[1].titel, 'Gut');
+});
+
+test('parseAtom: ungueltige numerische Entity kippt nicht die ganze Quelle', () => {
+  const xml = `<feed>
+    <entry><title>A &#99999999; B</title><link rel="alternate" href="https://example.com/a"/><summary>Text &#xD800; Ende</summary></entry>
+    <entry><title>Gut</title><link rel="alternate" href="https://example.com/b"/></entry>
+  </feed>`;
+  const articles = parseAtom(xml, 'q');
+  assert.equal(articles.length, 2);
+  assert.equal(articles[0].titel, 'A � B');
+  assert.equal(articles[1].titel, 'Gut');
+});
+
 test('parseAtom: href vor rel="alternate" (Attributreihenfolge egal)', () => {
   const xml = `<feed><entry>
     <title>T</title>

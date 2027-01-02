@@ -107,6 +107,16 @@ test('stripModelMarkup entfernt auch unvollstaendige Kommentare und behaelt Chec
   assert.equal(stripModelMarkup(undefined), '');
 });
 
+test('decodeHtmlEntities wirft bei ungueltigen numerischen Entities nicht und ersetzt durch U+FFFD', () => {
+  for (const input of ['&#99999999;', '&#x110000;', '&#xD800;', '&#55357;', '&#0;', '&#xDFFF;']) {
+    assert.equal(decodeHtmlEntities(`A ${input} B`), 'A � B', input);
+  }
+});
+
+test('decodeHtmlEntities laesst gueltige numerische Entities unveraendert', () => {
+  assert.equal(decodeHtmlEntities('&#228; &#x1F600; &#128512; &#x10FFFF; &#1;'), 'ä 😀 😀 \u{10FFFF} \u0001');
+});
+
 test('stripModelMarkup laesst aus verschachteltem Markup kein neues Tag entstehen', async () => {
   const { stripModelMarkup } = await import('../lib/text-utils.js');
   for (const input of ['<scr<b>ipt>alert(1)</script>', '<!<!-- x -->-- ki-news-meta: {} -->', '<<b>img src=x>', 'Rest <script']) {
