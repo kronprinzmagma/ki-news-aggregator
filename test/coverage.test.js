@@ -109,6 +109,8 @@ test('renderReport nennt Ursachen, Zuordnung und maskiert Markdown', async () =>
   const summary = summarize(rows);
   const md = renderReport({ week, rows, summary, posts: [{ feedName: 'F', published: '2026-11-25T00:00:00Z' }], usd: 0.05 });
   assert.match(md, /KI-generierter Inhalt/);
+  assert.match(md, /Relevanz ab 4\)/);
+  assert.doesNotMatch(md, /\$\{RELEVANCE_MIN\}/);
   assert.match(md, /Nie gelesen \(Quellenlücke\) – 1/);
   assert.match(md, /Score 4 oder höher, nicht im Daily \(Auswahl\) – 1/);
   assert.match(md, /A \\\*fett\\\*/);
